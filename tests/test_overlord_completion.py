@@ -51,7 +51,7 @@ class OverlordCompletionTest(unittest.TestCase):
     def test_completion_does_not_change_identity_power_or_retire_faaram(self):
         source = page("characters/faaram.html")
         hero = re.search(r'<section class="tempest-hero".*?</section>', source, re.S).group(0)
-        for label, value in (("Power Level", "2500"), ("Status", "ACTIVE"), ("State", "ASCENDED"), ("Race", "Elf")):
+        for label, value in (("Power Level", "2500"), ("Status", "SEALED"), ("State", "ASCENDED"), ("Race", "Elf")):
             self.assertIn(f"<dt>{label}</dt><dd>{value}</dd>", hero)
         self.assertIn("a soul he has never lost", hero)
         self.assertIn("a body he has never had to replace", hero)

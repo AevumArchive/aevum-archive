@@ -1,5 +1,9 @@
 # Archive changelog
 
+## 2026-11-29
+
+- Recorded Astera Zenith at 5,000 PL and marked Faaram Tempest as Sealed in his dossier and directory entries.
+
 ## 2026-11-28
 
 - Marked Kazz as Active / Alive in his dossier and moved his Hall of Names entry to Active.

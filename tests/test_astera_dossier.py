@@ -34,7 +34,7 @@ class AsteraDossierTest(unittest.TestCase):
                      'Head of House Zenith', 'Dark Astral · Mastered', '<dt>Instructor</dt><dd>Mythic</dd>',
                      '>Zenith Estate</a>', '>Jango</a>', 'Duality · Unresolved', 'Diadem of the Silent Orbit'):
             self.assertIn(fact, hero)
-        self.assertIn('<span>Power Level</span><strong aria-label="Unknown">???</strong>', hero)
+        self.assertIn('<span>Power Level</span><strong>5,000</strong>', hero)
         self.assertIn('<title>Astera Zenith, The Violet Eclipse - Aevum Archive</title>', self.page)
         self.assertNotIn('Lost / Unknown', hero)
         self.assertEqual(hero.count('src="/aevum-archive/assets/images/astera-dark-astral-complete.webp"'), 1)
@@ -94,7 +94,7 @@ class AsteraDossierTest(unittest.TestCase):
         worn, shrine = re.findall(r'<article class="diadem-mode .*?</article>', self.page, re.S)
         for phrase in ('Power Level 2,500', 'Magical Power</dt><dd>+529',
                        'Elemental Power</dt><dd>+380', '+11%</strong> effect radius',
-                       'current Power Level is unknown', 'both stats are also unknown'):
+                       'Astera’s current Power Level of 5,000', 'remain undocumented'):
             self.assertIn(phrase, worn)
         for phrase in ('250 blocks', 'Bedrock than on Obsidian', 'Moonstone',
                        'Day</small> Spell range', 'Night</small> Magical Power',

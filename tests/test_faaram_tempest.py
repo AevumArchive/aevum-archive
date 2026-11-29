@@ -40,7 +40,7 @@ class FaaramTempestTest(unittest.TestCase):
     def test_current_identity_and_power_are_unambiguous(self):
         self.assertIn("Faaram Tempest — Ascended", self.detail)
         hero = re.search(r'<section class="tempest-hero".*?</section>', self.detail, re.S).group(0)
-        for fact in ('<dt>Power Level</dt><dd>2500</dd>', '<dt>State</dt><dd>ASCENDED</dd>', '<dt>Status</dt><dd>ACTIVE</dd>'):
+        for fact in ('<dt>Power Level</dt><dd>2500</dd>', '<dt>State</dt><dd>ASCENDED</dd>', '<dt>Status</dt><dd>SEALED</dd>'):
             self.assertIn(fact, hero)
         self.assertNotRegex(hero, r"908|2050|The Faceless</h1>")
         self.assertIn("Historical milestone", self.detail)
@@ -164,7 +164,7 @@ class FaaramTempestTest(unittest.TestCase):
                 text = (ROOT / filename).read_text(encoding="utf-8")
                 self.assertIn("Faaram Tempest", text)
                 self.assertIn("2500 PL", text)
-        self.assertIn('data-status="active" data-name="Faaram Tempest"', (ROOT / "characters/all.html").read_text(encoding="utf-8"))
+        self.assertIn('data-status="sealed" data-name="Faaram Tempest"', (ROOT / "characters/all.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
