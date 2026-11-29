@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+- Opened five House Zenith NPC dossiers and identified the council members in Astera’s panorama.
+
 - Added Astera Zenith to the current company shelf alongside Lythariel and William Carter.
 
 - Restyled Astera’s Power Level with a violet orbit and updated the current company shelf to show Lythariel and William Carter.

@@ -31,7 +31,7 @@ class NpcDirectoryTest(unittest.TestCase):
         self.parsed.feed(self.page)
 
     def test_all_entries_remain_public_without_script_and_have_no_portrait_elements(self):
-        self.assertEqual(len(self.parsed.cards), 54)
+        self.assertEqual(len(self.parsed.cards), 59)
         for tag, attrs in self.parsed.cards:
             self.assertNotIn('hidden', attrs)
             self.assertNotIn('style', attrs)
@@ -55,15 +55,15 @@ class NpcDirectoryTest(unittest.TestCase):
 
     def test_shelves_and_count_are_consistent(self):
         expected = ['all-npcs', 'current-npcs', 'sovereigns', 'divine-alliance', 'servants',
-                    'tengoku-clan', 'known-figures', 'contained-records', 'silver-monarch']
+                    'tengoku-clan', 'house-zenith', 'known-figures', 'contained-records', 'silver-monarch']
         self.assertEqual(self.parsed.shelves, expected)
         for shelf in expected:
             self.assertIn(shelf, self.parsed.ids)
             self.assertIn(f'href="#{shelf}"', self.page)
         self.assertEqual(len(self.parsed.ids), len(set(self.parsed.ids)))
         self.assertIn('<strong>Known Figures</strong><small>12 records</small>', self.page)
-        self.assertIn('<strong>All NPCs</strong><small>8 shelves</small>', self.page)
-        self.assertRegex(self.page, r'<strong>51</strong>\s*<span>NPCs discovered</span>')
+        self.assertIn('<strong>All NPCs</strong><small>9 shelves</small>', self.page)
+        self.assertRegex(self.page, r'<strong>56</strong>\s*<span>NPCs discovered</span>')
         major_shelf = self.page.split('id="sovereigns"', 1)[1].split('</section>', 1)[0]
         kaede = 'href="/aevum-archive/npcs/kaede.html"'
         self.assertNotIn(kaede, major_shelf)
@@ -95,6 +95,26 @@ class NpcDirectoryTest(unittest.TestCase):
             self.assertEqual(sum(attrs.get('href') == href for _, attrs in self.parsed.cards), 1)
             self.assertTrue(any(attrs.get('href') == href and f'tengoku-card--{name}' in attrs['class'].split()
                                 for _, attrs in clan.cards))
+
+    def test_house_zenith_council_links_the_correct_dossiers(self):
+        shelf = self.page.split('id="house-zenith"', 1)[1].split('</section>', 1)[0]
+        house = (ROOT / 'lore/noble-houses/house-zenith.html').read_text(encoding='utf-8')
+        astera = (ROOT / 'characters/astera-zenith.html').read_text(encoding='utf-8')
+        legend = astera.split('<ul class="council-key"', 1)[1].split('</ul>', 1)[0]
+        self.assertIn('<strong>House Zenith</strong><small>5 records</small>', self.page)
+        expected = [('O', 'odran-velk'), ('A', 'aelvoss'), ('M', 'mara-daemmerhain'),
+                    ('C', 'caelorn'), ('S', 'selene-dornveil')]
+        self.assertEqual(re.findall(r'data-council-member="(.)" href="/aevum-archive/npcs/([^"]+)\.html"', legend),
+                         expected)
+        for initial, slug in expected:
+            with self.subTest(slug=slug):
+                href = f'href="/aevum-archive/npcs/{slug}.html"'
+                self.assertEqual(self.page.count(href), 1)
+                self.assertIn(f'data-council-member="{initial}" {href}', shelf)
+                self.assertIn(href, house)
+                dossier = (ROOT / f'npcs/{slug}.html').read_text(encoding='utf-8')
+                self.assertIn('characters/astera-zenith.html#zenith-council', dossier)
+                self.assertIn('lore/noble-houses/house-zenith.html', dossier)
 
     def test_death_has_a_symbolic_dossier_and_historical_links(self):
         dossier = (ROOT / 'npcs/death.html').read_text(encoding='utf-8')

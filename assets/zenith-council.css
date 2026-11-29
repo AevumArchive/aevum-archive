@@ -1,0 +1,114 @@
+[data-council-member="O"] { --council-accent: #c4a0ef; }
+[data-council-member="A"] { --council-accent: #8dbfff; }
+[data-council-member="M"] { --council-accent: #efae79; }
+[data-council-member="C"] { --council-accent: #eeeaf6; }
+[data-council-member="S"] { --council-accent: #a3cca0; }
+
+.council-letter {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  aspect-ratio: 1;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--council-accent), transparent 48%);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--council-accent) 10%, #16111e);
+  color: var(--council-accent);
+  font: 400 1rem/1 Georgia, serif;
+}
+
+.council-npc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 12px;
+}
+
+body.route-npcs .npc-directory .council-npc-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+  min-height: 250px;
+  padding: 20px;
+  border: 1px solid #564460;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at top left, color-mix(in srgb, var(--council-accent) 15%, transparent), transparent 74%),
+    #15101c;
+}
+
+body.route-npcs .npc-directory .council-npc-card:is(:hover, :focus-visible) {
+  border-color: var(--council-accent);
+}
+
+.npc-directory .council-npc-card h3 {
+  margin: 0;
+  color: #f1e9f6;
+  font: 400 1.48rem/1.15 Georgia, serif;
+}
+
+.npc-directory .council-npc-card p {
+  margin: 0;
+  color: #c6b9cf;
+  font: 400 .91rem/1.55 Georgia, serif;
+}
+
+.npc-directory .council-npc-card .meta-row {
+  margin: auto 0 0;
+  padding-top: 6px;
+}
+
+.council-roster {
+  margin-top: 22px;
+}
+
+.astera-dossier .council-roster h3 {
+  margin: 0 0 12px;
+  color: #ded0e8;
+  font: 400 1.3rem/1.25 Georgia, serif;
+}
+
+.council-key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 1px;
+  list-style: none;
+  background: var(--astral-line);
+}
+
+.council-key li { display: grid; }
+
+.council-key a {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  padding: 13px 11px;
+  background: #18121e;
+  color: #eadeef;
+  text-decoration: none;
+}
+
+.council-key a:is(:hover, :focus-visible) strong {
+  color: var(--council-accent);
+  text-decoration: underline;
+}
+
+.council-key strong, .council-key small { display: block; }
+.council-key strong { font: 400 1rem/1.35 Georgia, serif; }
+.council-key small { margin-top: 3px; color: #c0b2cb; font: 400 .84rem/1.4 Georgia, serif; }
+
+.zenith-sheet.council-dossier .zenith-armorial-field {
+  background:
+    radial-gradient(ellipse at center, color-mix(in srgb, var(--council-accent) 24%, transparent), transparent 72%),
+    repeating-linear-gradient(125deg, #cbb5dc09 0 1px, transparent 1px 5px),
+    #17121f;
+}
+
+.zenith-sheet.council-dossier .zenith-armorial-field span { color: var(--council-accent); }
+
+.zenith-sheet.council-dossier .zenith-armorial figcaption a {
+  font: 550 1rem/1.45 "Archive Display", Georgia, serif;
+}
