@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+- Restyled Astera’s Power Level with a violet orbit and updated the current company shelf to show Lythariel and William Carter.
+
 - Recorded Astera Zenith at 5,000 PL and marked Faaram Tempest as Sealed in his dossier and directory entries.
 
 ## 2026-11-28

@@ -164,23 +164,61 @@ body.route-characters-astera-zenith .astera-dossier > .section::before { content
 
 .astral-power {
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
-  margin: 24px 0;
-  padding: 12px clamp(12px, 2.4vw, 23px);
-  border-block: 1px solid var(--astral-line);
-  background: #191421;
+  gap: clamp(10px, 1.5vw, 22px);
+  margin: 26px 0;
+  padding: 16px clamp(12px, 1.7vw, 24px);
+  border: 1px solid #ad88d16b;
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 14% 50%, #452d62 0%, #271c39 38%, transparent 74%),
+    linear-gradient(120deg, #20182d, #15111d);
+}
+.astral-power::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border: 1px solid #d3b4f025;
+  border-radius: 4px;
+  pointer-events: none;
 }
 .astral-power-orbit {
+  position: relative;
   display: grid;
   place-items: center;
-  width: clamp(30px, 5vw, 52px);
+  width: clamp(44px, 5vw, 72px);
   aspect-ratio: 1;
-  border: 1px solid #aa87d166;
+  border: 1px solid #bc98e080;
   border-radius: 50%;
-  color: #f8dfff;
+  color: #fff0ff;
+}
+.astral-power-orbit > span {
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  line-height: 1;
+  text-shadow: 0 0 14px #d7a4ff;
+}
+.astral-power-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #bd9ada50;
+  transform: rotate(45deg);
+}
+.astral-power-orbit::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 3px, #f3d6ff 0 2px, #ce99ff66 2.5px, transparent 5px);
+  animation: asteraPowerOrbit 20s linear infinite;
+}
+@keyframes asteraPowerOrbit {
+  from { transform: rotate(-40deg); }
+  to { transform: rotate(320deg); }
 }
 .astral-power > div > span, .astral-status {
   color: var(--astral-silver);
@@ -190,14 +228,23 @@ body.route-characters-astera-zenith .astera-dossier > .section::before { content
 }
 .astral-power strong {
   display: block;
-  color: #faeaff;
-  font: 400 clamp(2.5rem, 5vw, 4.7rem)/1 Georgia, serif;
+  margin-top: 2px;
+  color: #f9ebff;
+  font: 400 clamp(2.45rem, 4.5vw, 4.35rem)/1 Georgia, serif;
+  letter-spacing: -.045em;
+  text-shadow: 0 0 24px #c084fc43;
 }
 .astral-power .astral-status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid #b7d4c039;
+  border-radius: 20px;
+  background: #18221e65;
   color: #c8ddcf;
+  font-size: .61rem;
+  white-space: nowrap;
 }
 .astral-power .astral-status::before {
   content: "";
@@ -490,7 +537,7 @@ body.route-characters-astera-zenith .astera-dossier > .section::before { content
   .astral-timeline > li::before { right: calc(100% + 8px); font-size: .76rem; }
 }
 
-@media (max-width: 430px) {
-  .astral-power { grid-template-columns: auto 1fr; gap: 8px 12px; }
-  .astral-power .astral-status { grid-column: 1 / -1; }
+@media (max-width: 480px) {
+  .astral-power { grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; }
+  .astral-power .astral-status { grid-column: 2; justify-self: start; }
 }

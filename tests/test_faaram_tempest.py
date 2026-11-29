@@ -81,7 +81,7 @@ class FaaramTempestTest(unittest.TestCase):
         self.assertIn('<dt>Legendary Trait</dt><dd><a href="#everthorn">Everthorn</a></dd>', hero)
         self.assertNotIn("<dt>Race</dt><dd>Dragonborne</dd>", self.detail)
         self.assertNotIn("Control Mage", self.detail)
-        for filename in ("characters/index.html", "characters/all.html", "index.html", "updates/index.html"):
+        for filename in ("characters/all.html", "index.html", "updates/index.html"):
             with self.subTest(filename=filename):
                 text = (ROOT / filename).read_text(encoding="utf-8")
                 self.assertIn("Wyrm Sovereign", text)
@@ -159,7 +159,7 @@ class FaaramTempestTest(unittest.TestCase):
             self.assertNotIn(internal, self.detail)
 
     def test_connected_current_shelves_match(self):
-        for filename in ("characters/index.html", "characters/all.html", "index.html", "updates/index.html"):
+        for filename in ("characters/all.html", "index.html", "updates/index.html"):
             with self.subTest(filename=filename):
                 text = (ROOT / filename).read_text(encoding="utf-8")
                 self.assertIn("Faaram Tempest", text)

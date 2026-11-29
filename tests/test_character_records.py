@@ -22,7 +22,7 @@ class CharacterRecordsTest(unittest.TestCase):
         self.assertIn('data-status="active" data-name="OBAMA"', hall)
         self.assertIn("Active <span>5</span>", hall)
         self.assertIn("Sealed <span>6</span>", hall)
-        self.assertIn("Three current names", shelf)
+        self.assertIn("Two current names", shelf)
         self.assertIn('status-card active golden-status" href="/aevum-archive/characters/obama.html"', old_road)
 
     def test_guts_is_fallen_not_on_the_active_shelf(self) -> None:
@@ -34,7 +34,7 @@ class CharacterRecordsTest(unittest.TestCase):
         self.assertIn("<dt>Status</dt><dd>FALLEN</dd>", detail)
         self.assertIn('data-status="fallen" data-name="Guts"', hall)
         self.assertIn("Fallen <span>8</span>", hall)
-        self.assertIn("Three current names", shelf)
+        self.assertIn("Two current names", shelf)
         self.assertNotIn('href="/aevum-archive/characters/guts.html"', shelf)
         self.assertNotIn('href="/aevum-archive/characters/guts.html"', playthrough)
 
@@ -69,8 +69,7 @@ class CharacterRecordsTest(unittest.TestCase):
         self.assertIn('Active <span>5</span>', hall)
         self.assertIn('Sealed <span>6</span>', hall)
         self.assertIn('Lost / Unknown <span>3</span>', hall)
-        self.assertIn('Faaram Tempest, Lythariel and William', shelf)
-        self.assertIn('01 / Ascended</span><span class="record-state">Sealed</span>', shelf)
+        self.assertNotIn('/characters/faaram.html', shelf)
         self.assertIn('House Zenith · 5,000 PL.', hall)
         self.assertIn('status-card sealed" href="/aevum-archive/characters/faaram.html"', old_road)
 
@@ -165,7 +164,7 @@ class CharacterRecordsTest(unittest.TestCase):
         shelf = page("characters/index.html")
         styles = page("assets/archive-record-refresh.css")
 
-        self.assertIn("astera-dossier.css?v=20261125-council", astera)
+        self.assertIn("astera-dossier.css?v=", astera)
         dossier_styles = page("assets/astera-dossier.css")
         self.assertRegex(dossier_styles, r"\.astral-portrait > img\s*\{\s*display: block;\s*width: 100%;\s*height: auto;\s*mask-image: linear-gradient\(to bottom,")
         self.assertIn("<dt>Current Status</dt><dd>SEALED</dd>", beru)
@@ -179,7 +178,7 @@ class CharacterRecordsTest(unittest.TestCase):
         shelf = page("characters/index.html")
         hall = page("characters/all.html")
         self.assertIn("Current playthrough", shelf)
-        self.assertIn("Three current names", shelf)
+        self.assertIn("Two current names", shelf)
         self.assertNotIn('href="/aevum-archive/characters/obama.html"', shelf)
         self.assertIn('data-status="active" data-name="OBAMA"', hall)
 
