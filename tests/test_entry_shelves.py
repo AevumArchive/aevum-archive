@@ -53,16 +53,16 @@ class EntryShelvesTest(unittest.TestCase):
         self.assertIn("prefers-reduced-motion: reduce", styles)
         self.assertIn(":focus-visible", styles)
 
-    def test_current_company_is_exactly_two_names(self):
+    def test_current_company_is_exactly_three_names(self):
         page = (ROOT / "characters/index.html").read_text(encoding="utf-8")
         parsed = ShelfParser()
         parsed.feed(page)
-        self.assertEqual([key for key, _ in parsed.characters], ["lythariel", "william-carter"])
+        self.assertEqual([key for key, _ in parsed.characters], ["astera-zenith", "lythariel", "william-carter"])
         for key, link in parsed.characters:
             self.assertEqual(link, f"/aevum-archive/characters/{key}.html")
-        self.assertIn("Two current names", page)
-        self.assertIn('class="register-count" aria-hidden="true">II</div>', page)
-        self.assertIn('href="/aevum-archive/characters/astera-zenith.html">Astera Zenith</a> has returned to lead House Zenith.', page)
+        self.assertIn("Three current names", page)
+        self.assertIn('class="register-count" aria-hidden="true">III</div>', page)
+        self.assertIn('<span>5,000 PL</span><span>Star Magic</span>', page)
         self.assertIn("Beru and Jango remain sealed", page)
         for outsider in ("faaram", "guts", "beru", "obama", "jango"):
             self.assertNotIn(f'href="/aevum-archive/characters/{outsider}.html"', page)
@@ -78,7 +78,7 @@ class EntryShelvesTest(unittest.TestCase):
         self.assertIn("Further detail remains unopened here.", page)
         self.assertIn("Partial record", page)
         self.assertIn("Sealed", page)
-        self.assertIn("Two current names", page)
+        self.assertIn("Three current names", page)
         self.assertNotIn("Five active player records", page)
 
 
