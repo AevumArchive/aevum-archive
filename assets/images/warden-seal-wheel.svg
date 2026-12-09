@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="-320 -320 640 640" fill="none" stroke="#c2ac85">
+  <defs>
+    <g id="ward">
+      <path d="M-39-270h22l17-19 17 19h22M-23-259l23 24 23-24M0-281v32"/>
+      <path d="m0-270 5 7-5 7-5-7z" fill="#c2ac85"/>
+      <path d="M-60-248l5 8m115-8-5 8"/>
+    </g>
+  </defs>
+  <circle r="303" stroke-width="2"/><circle r="298" opacity=".55"/>
+  <circle r="292" stroke-width="7" stroke-dasharray="1 9.193"/>
+  <circle r="273" stroke-dasharray="117 26"/><circle r="227"/><circle r="219" opacity=".45"/>
+  <use href="#ward"/><use href="#ward" transform="rotate(45)"/><use href="#ward" transform="rotate(90)"/>
+  <use href="#ward" transform="rotate(135)"/><use href="#ward" transform="rotate(180)"/>
+  <use href="#ward" transform="rotate(225)"/><use href="#ward" transform="rotate(270)"/><use href="#ward" transform="rotate(315)"/>
+  <path d="m0-205 205 205-205 205L-205 0zM-145-145h290v290h-290z" opacity=".42"/>
+</svg>

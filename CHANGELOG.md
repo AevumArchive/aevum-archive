@@ -1,5 +1,9 @@
 # Archive changelog
 
+## 2026-12-10
+
+- Added iron chains and a slowly turning ward to the backdrop of Sirus’s dossier.
+
 ## 2026-12-09
 
 - Rewrote Sirus’s dossier in the voice of an old chronicle and distinguished his recorded arts from the broader knowledge attributed to him.

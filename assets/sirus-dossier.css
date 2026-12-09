@@ -17,6 +17,40 @@ body.route-npcs-sirus main.warden-dossier {
   padding-top: 21px;
 }
 
+body.route-npcs-sirus::after { content: none; }
+.warden-vault {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 4% 12%, #404c604f, transparent 38%),
+    radial-gradient(ellipse at 96% 76%, #a8794838, transparent 24%),
+    linear-gradient(104deg, #1a1e25, #0d0f14 17%, #0c0e13 78%, #202127);
+}
+.warden-vault::before, .warden-vault::after {
+  content: "";
+  position: absolute;
+  top: -12vh;
+  height: 140vh;
+  width: 30px;
+  background: url("images/warden-iron-chain.svg") center top / 100% auto repeat-y;
+  transform-origin: 50% 0;
+  transform: rotate(var(--chain-rest));
+  opacity: .63;
+}
+.warden-vault::before {
+  left: clamp(24px, 6vw, 128px);
+  --chain-rest: 5deg;
+  --chain-pull: 6.5deg;
+}
+.warden-vault::after {
+  right: clamp(20px, 4vw, 96px);
+  width: 22px;
+  --chain-rest: -3deg;
+  --chain-pull: -4deg;
+}
+
 .warden-dossier .major-breadcrumb { margin-inline: clamp(0px, 2vw, 22px); }
 .warden-gate {
   position: relative;
@@ -27,8 +61,46 @@ body.route-npcs-sirus main.warden-dossier {
   align-items: center;
   border-block: 1px solid var(--warden-rule);
   background:
-    radial-gradient(ellipse at 42% 12%, #34405270, transparent 56%),
-    linear-gradient(140deg, #12161d, #0a0c10 70%);
+    radial-gradient(ellipse at 34% 26%, #46506470, transparent 55%),
+    linear-gradient(140deg, #12161df0, #0a0c10e8 70%);
+}
+
+.warden-gate-seal {
+  position: absolute;
+  top: 44%;
+  left: 30%;
+  width: min(58vw, 890px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 51%, #b3956621 63%, transparent 70%);
+}
+.warden-gate-seal::before, .warden-gate-seal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.warden-gate-seal::before {
+  background: url("images/warden-seal-wheel.svg") center / contain no-repeat;
+  opacity: .31;
+}
+.warden-gate-seal::after {
+  inset: 3%;
+  border: 1px solid #cbb38b54;
+  border-radius: 50%;
+  box-shadow: inset 0 0 16px #ab81512e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .warden-gate-seal::before { animation: wardenOrbit 150s linear infinite; }
+  .warden-gate-seal::after { animation: wardenSealWake 9s ease-out infinite; }
+  .warden-vault::before, .warden-vault::after { animation: wardenChainPull 8s ease-in-out infinite alternate; }
+  .warden-vault::after { animation-delay: -5s; animation-duration: 11s; }
+}
+@keyframes wardenChainPull { to { transform: rotate(var(--chain-pull)); } }
+@keyframes wardenSealWake {
+  0%, 28% { opacity: 0; transform: scale(.81); }
+  51% { opacity: .78; }
+  84%, 100% { opacity: 0; transform: scale(1.04); }
 }
 
 .warden-gate::after {
@@ -356,6 +428,8 @@ body.route-npcs-sirus main.warden-dossier {
 }
 
 @media (max-width: 630px) {
+  .warden-gate-seal { width: 125%; top: auto; bottom: 0; left: 35%; translate: -50% 18%; }
+  .warden-vault::before, .warden-vault::after { opacity: .28; width: 16px; }
   body.route-npcs-sirus main.warden-dossier { width: calc(100% - 28px); }
   .warden-gate { grid-template-columns: minmax(0, 1fr); align-items: end; }
   .warden-gate .major-portrait {
