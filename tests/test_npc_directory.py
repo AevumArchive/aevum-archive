@@ -30,19 +30,15 @@ class NpcDirectoryTest(unittest.TestCase):
         self.parsed = DirectoryParser()
         self.parsed.feed(self.page)
 
-    def test_all_entries_remain_public_without_script_and_use_only_approved_portraits(self):
+    def test_all_entries_remain_public_without_script_and_have_no_portrait_elements(self):
         self.assertEqual(len(self.parsed.cards), 62)
         for tag, attrs in self.parsed.cards:
             self.assertNotIn('hidden', attrs)
             self.assertNotIn('style', attrs)
             if tag == 'a':
                 self.assertTrue((ROOT / attrs['href'].removeprefix('/aevum-archive/')).is_file())
-        self.assertEqual(self.parsed.images, [
-            '/aevum-archive/assets/archive-mark.svg',
-            '/aevum-archive/assets/images/sirus.webp',
-            '/aevum-archive/assets/images/eirene.webp',
-            '/aevum-archive/assets/images/nemea.webp',
-        ])
+        self.assertEqual(self.parsed.images, ['/aevum-archive/assets/archive-mark.svg'])
+        self.assertNotIn('assets/images/', self.page)
         self.assertNotIn('Enski', self.page)
         self.assertNotIn('Tenrei', self.page)
 
@@ -134,7 +130,7 @@ class NpcDirectoryTest(unittest.TestCase):
                 section = self.page.split(f'id="{shelf}"', 1)[1].split('</section>', 1)[0]
                 dossier = (ROOT / f'npcs/{slug}.html').read_text(encoding='utf-8')
                 self.assertIn(f'href="{href}"', section)
-                self.assertIn(f'src="{art}"', section)
+                self.assertNotIn(art, section)
                 self.assertIn(f'src="{art}" width="{width}" height="{height}"', dossier)
                 self.assertIn(f'<dt>Power Level</dt><dd>{power}</dd>', dossier)
                 if relic:

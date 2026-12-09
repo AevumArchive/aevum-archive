@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- Replaced the directory portraits of Sirus, Saint Eirene and Nemea with emblems.
+
 - Added the dossiers and portraits of Sirus The Bound, Saint Eirene and Nemea, and catalogued the Halo of Mercy and the Merchant’s Ledger.
 
 ## 2026-11-29
