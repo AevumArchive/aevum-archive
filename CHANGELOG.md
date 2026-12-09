@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- Integrated Sirus into the Major Presences grid and gave his dossier a dedicated Living Seal exhibit and Warden chronicle.
+
 - Replaced the directory portraits of Sirus, Saint Eirene and Nemea with emblems.
 
 - Added the dossiers and portraits of Sirus The Bound, Saint Eirene and Nemea, and catalogued the Halo of Mercy and the Merchant’s Ledger.

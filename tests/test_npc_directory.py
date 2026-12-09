@@ -73,6 +73,9 @@ class NpcDirectoryTest(unittest.TestCase):
         death = 'href="/aevum-archive/npcs/death.html"'
         self.assertIn(death, major_shelf)
         self.assertEqual(self.page.count(death), 1)
+        major_grid = major_shelf.split('class="npc-compact-grid"', 1)[1].split('\n    </div>', 1)[0]
+        self.assertEqual(re.findall(r'href="/aevum-archive/npcs/([^"]+)\.html"', major_grid),
+                         ['lilith', 'veyr', 'death', 'sirus'])
         self.assertIn('<strong>Restricted</strong><small>6 records</small>', self.page)
         restricted = self.page.split('id="contained-records"', 1)[1].split('</section>', 1)[0]
         self.assertIn(kaede, restricted)

@@ -165,63 +165,6 @@ body.major-npc-record main.major-record {
 .major-art.art-forbidden .major-label { color: #e0b0ad; }
 .major-record > .footer { margin-top: 70px; }
 
-/* Sirus: stone-jointed rules and a diagram of the two presences. */
-[data-presence="sirus"] .major-hero {
-  border-top: 3px double var(--presence-line);
-  background: linear-gradient(140deg, #1d2027, #101217 55%);
-}
-[data-presence="sirus"] .major-portrait { border-inline-start: 1px solid var(--presence-line); }
-[data-presence="sirus"] .major-intro h1 { font-variant: small-caps; }
-.warden-chain {
-  display: flex;
-  width: max-content;
-  padding: 2px 0;
-  color: var(--presence-accent);
-  opacity: .7;
-}
-.warden-chain i {
-  width: 22px;
-  height: 9px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-}
-.warden-chain i + i { margin-inline-start: -4px; transform: scaleY(.55); }
-.warden-binding {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 74px);
-  align-items: center;
-  border-block: 3px double var(--presence-line);
-}
-.warden-diagram { margin: 0; }
-.warden-vessel {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: 12px;
-  padding: clamp(15px, 2vw, 26px);
-  min-height: 186px;
-  border: 3px double var(--presence-accent);
-  border-radius: 48% / 22%;
-  background: #101216;
-}
-.warden-vessel > span {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  min-width: 0;
-  padding: 8px;
-  border: 1px solid #736d63;
-  border-radius: 50%;
-  color: var(--presence-ink);
-  background: radial-gradient(circle at center, #30333b, transparent 72%);
-  font: 400 clamp(.73rem, 1.17vw, 1rem)/1.35 Georgia, serif;
-  text-align: center;
-}
-.warden-vessel > span + span { background: radial-gradient(circle at center, #514631, transparent 72%); }
-.warden-diagram figcaption { margin-top: 14px; color: var(--presence-muted); font: italic .94rem/1.55 Georgia, serif; text-align: center; }
-
 /* Eirene: an illuminated chronicle, with arched spaces for care and the relic. */
 [data-presence="eirene"] .major-hero { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); background: linear-gradient(115deg, #241913, #2c251a); }
 [data-presence="eirene"] .major-portrait { border-inline-end: 1px solid var(--presence-line); }
@@ -380,6 +323,31 @@ body.route-npcs .npc-directory .presence-card:is(:hover, :focus-visible) { borde
 }
 .presence-card[data-presence="nemea"] .presence-mark::after { content: "§"; font: 1rem/1 Georgia, serif; transform: rotate(-10deg); }
 
+body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"] {
+  grid-template-columns: minmax(0, 1fr) clamp(70px, 13vw, 150px);
+  gap: 12px clamp(14px, 2vw, 27px);
+  min-height: 230px;
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 86% 54%, #715c343f, transparent 53%),
+    linear-gradient(120deg, #201e1c, #14171b);
+}
+.npc-directory #sovereigns .presence-card .presence-card-copy h3 {
+  margin: 0;
+  font: 400 clamp(2.25rem, 4vw, 3.5rem)/1 Georgia, serif;
+}
+.npc-directory #sovereigns .presence-card-copy h3 em {
+  display: block;
+  margin: 7px 0 12px;
+  color: var(--presence-accent);
+  font: 500 .94rem/1.35 "Death Inscription", Georgia, serif;
+}
+.npc-directory #sovereigns .presence-mark { width: min(100%, 112px); }
+
+@media (max-width: 490px) {
+  body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"] { grid-template-columns: minmax(0, 1fr) 60px; }
+}
 @media (max-width: 370px) {
   body.route-npcs .npc-directory .presence-card { grid-template-columns: minmax(0, 1fr) 44px; }
 }
@@ -393,7 +361,7 @@ body.route-npcs .npc-directory .presence-card:is(:hover, :focus-visible) { borde
 @media (max-width: 700px) {
   body.major-npc-record main.major-record { width: calc(100% - 30px); }
   .major-npc-record[data-presence] .major-hero,
-  .major-chapter, .major-art-group, .warden-binding, .mercy-halo, .merchant-ledger, .mercy-services,
+  .major-chapter, .major-art-group, .mercy-halo, .merchant-ledger, .mercy-services,
   .presence-card-row { grid-template-columns: minmax(0, 1fr); }
   [data-presence="eirene"] .major-intro { grid-row: 1; }
   .major-chapter { gap: 14px; }

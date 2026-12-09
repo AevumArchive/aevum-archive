@@ -1,0 +1,375 @@
+@font-face {
+  font-family: "Warden Inscription";
+  src: url("fonts/cinzel/Cinzel-Variable.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+body.route-npcs-sirus {
+  --warden-bronze: #cbb38b;
+  --warden-stone: #a7aebc;
+  --warden-rule: #887a634f;
+  background: #0a0c10;
+}
+
+body.route-npcs-sirus main.warden-dossier {
+  width: min(1640px, calc(100% - 48px));
+  padding-top: 21px;
+}
+
+.warden-dossier .major-breadcrumb { margin-inline: clamp(0px, 2vw, 22px); }
+.warden-gate {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  border-block: 1px solid var(--warden-rule);
+  background:
+    radial-gradient(ellipse at 42% 12%, #34405270, transparent 56%),
+    linear-gradient(140deg, #12161d, #0a0c10 70%);
+}
+
+.warden-gate::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: clamp(8px, 1.4vw, 24px);
+  border: 1px solid #cbb38b40;
+  mask-image: linear-gradient(132deg, #000 3%, transparent 30%, transparent 76%, #000);
+  pointer-events: none;
+}
+
+.warden-gate .major-portrait {
+  grid-area: 1 / 6 / 2 / -1;
+  align-self: start;
+  justify-self: end;
+  width: min(100%, 48vw, 760px);
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent, #000 27%), linear-gradient(0deg, transparent, #000 13%);
+  mask-composite: intersect;
+}
+.warden-gate-copy {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1 / 2 / 8;
+  padding: clamp(36px, 7.5vw, 116px) 0 clamp(36px, 7vw, 105px) clamp(27px, 5.2vw, 94px);
+}
+.warden-gate-copy > .major-label { color: var(--warden-bronze); }
+.warden-dossier .warden-gate h1 {
+  max-width: none;
+  margin: clamp(14px, 3vw, 40px) 0 25px;
+  color: #ede8de;
+  font: 520 clamp(5rem, 12.5vw, 13.5rem)/.82 "Warden Inscription", Georgia, serif;
+  letter-spacing: -.08em;
+  text-shadow: 0 8px 34px #0a0c10a6;
+}
+.warden-gate h1 em {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-top: .33em;
+  color: var(--warden-bronze);
+  font: 500 .355em/1.05 "Warden Inscription", Georgia, serif;
+  letter-spacing: -.055em;
+}
+.warden-dossier .warden-gate blockquote {
+  max-width: 29ch;
+  margin: clamp(25px, 4vw, 54px) 0 18px;
+  padding: 0 0 0 clamp(14px, 2vw, 26px);
+  color: #e7d8bd;
+  font: italic 400 clamp(1.25rem, 2.45vw, 2.3rem)/1.3 Georgia, serif;
+  text-wrap: balance;
+}
+.warden-gate .major-lede { max-width: 35ch; color: #c9c8c6; }
+.warden-descent {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 15px;
+  padding: 11px 15px;
+  border: 1px solid #cbb38b65;
+  background: #111219;
+  font: 500 .77rem/1.5 Verdana, sans-serif;
+  text-decoration: none;
+}
+.warden-descent:hover { border-color: var(--warden-bronze); color: #fff3da; }
+.warden-descent span { font-size: 1.16rem; }
+
+.warden-record-bar {
+  margin-inline: clamp(0px, 4vw, 76px);
+  border-inline: 1px solid var(--warden-rule);
+  background: #121419;
+}
+.warden-record-bar .major-facts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+.warden-record-bar .major-facts > div {
+  padding: 13px clamp(13px, 2vw, 30px);
+  border-inline-end: 1px solid var(--warden-rule);
+  border-bottom: 1px solid var(--warden-rule);
+}
+.warden-record-bar .major-facts > div:nth-child(4n) { border-inline-end: 0; }
+.warden-record-bar .major-chapters { padding: 12px clamp(13px, 2vw, 30px); border-color: var(--warden-rule); }
+.warden-record-bar .major-chapters a { text-decoration: none; }
+.warden-record-bar .major-chapters a:hover { text-decoration: underline; }
+
+.warden-section-heading h2 {
+  font: 500 clamp(2.4rem, 6vw, 6.25rem)/1.02 "Warden Inscription", Georgia, serif;
+  letter-spacing: -.055em;
+}
+.warden-section-heading > p { max-width: 55ch; margin-inline: auto; }
+.warden-binding {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(56px, 9vw, 132px);
+  padding: clamp(30px, 5vw, 76px) clamp(16px, 5vw, 76px) clamp(36px, 5.5vw, 86px);
+  border-block: 1px solid var(--warden-rule);
+  background: radial-gradient(ellipse at 50% 46%, #23232a, #101216 61%, #0c0e12 85%);
+}
+.warden-binding > header, .warden-arts > header { text-align: center; }
+.warden-binding .major-label { letter-spacing: .16em; }
+.warden-diagram { position: relative; width: min(100%, 940px); margin: clamp(15px, 3vw, 40px) auto 0; }
+.warden-vessel {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.82;
+  overflow: clip;
+  background:
+    linear-gradient(90deg, transparent 49.9%, #b5a88a20 50%, transparent 50.1%),
+    linear-gradient(transparent 49.9%, #b5a88a20 50%, transparent 50.1%),
+    radial-gradient(ellipse at center, #191e27, transparent 68%);
+}
+.warden-vessel::before, .warden-vessel::after {
+  content: "";
+  position: absolute;
+  inset: 12% 4%;
+  border: 1px solid #b5a88a66;
+  border-radius: 50%;
+}
+.warden-vessel::after {
+  inset: 19% 10%;
+  border-color: #b5a88a40;
+  transform: rotate(-8deg);
+}
+.warden-orbit {
+  position: absolute;
+  inset: 5% 22%;
+  border-radius: 50%;
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse, transparent 0 64%, #000 66% 70%, transparent 71%);
+}
+.warden-orbit::after {
+  content: "";
+  position: absolute;
+  inset: -16%;
+  background: conic-gradient(from 25deg, transparent 0 18%, #d7bb889c 24%, transparent 31% 58%, #b9c9e6aa 69%, transparent 75%);
+  animation: wardenOrbit 32s linear infinite;
+}
+.warden-core {
+  position: absolute;
+  top: 50%;
+  width: 18%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid #e0d9c2;
+  border-radius: 50%;
+  z-index: 2;
+}
+.warden-core--host {
+  left: 34%;
+  background: radial-gradient(circle at 34% 30%, #a8b2c5, #576373 34%, #252b35 68%, #0d1118 86%);
+  box-shadow: 0 0 40px #94a8d24d, inset 0 0 17px #e4e9f74d;
+}
+.warden-core--bound {
+  left: 66%;
+  border-color: #a88859;
+  background: radial-gradient(circle, #050507 51%, #120d0c 64%, #9a5d34 94%);
+  box-shadow: 0 0 34px #a165424c, inset 0 0 18px #b4774e59;
+}
+.warden-core--bound::after {
+  content: "";
+  position: absolute;
+  inset: -11%;
+  border: 1px solid #be9458;
+  border-radius: 50%;
+  animation: wardenPressure 8.5s cubic-bezier(.15, .55, .4, 1) infinite;
+}
+.warden-seam {
+  position: absolute;
+  inset: 16% auto;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(transparent, #d6bea6 42%, #f9e9c7 50%, #d6bea6 58%, transparent);
+  box-shadow: 0 0 20px #debb8266;
+}
+@keyframes wardenOrbit { to { transform: rotate(1turn); } }
+@keyframes wardenPressure {
+  0%, 15% { transform: scale(.93); opacity: .65; }
+  65%, 100% { transform: scale(1.36); opacity: 0; }
+}
+.warden-diagram-caption {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: -1% 14% 0;
+  color: #dfd6c6;
+  text-align: center;
+  font: 400 clamp(.85rem, 1.5vw, 1.12rem)/1.35 Georgia, serif;
+}
+.warden-diagram-caption i {
+  display: inline-block;
+  width: .43em;
+  aspect-ratio: 1;
+  margin-inline-end: .5em;
+  border-radius: 50%;
+  background: #bbc7df;
+}
+.warden-diagram-caption span + span i { background: #c79467; }
+.warden-binding-copy {
+  display: grid;
+  grid-template-columns: minmax(0, .68fr) repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 13px clamp(18px, 3vw, 52px);
+  margin-top: clamp(30px, 5vw, 72px);
+  padding-top: 24px;
+  border-top: 1px solid var(--warden-rule);
+}
+.warden-binding-copy > h3 { font: 500 clamp(1.32rem, 2vw, 2.15rem)/1.1 "Warden Inscription", Georgia, serif; }
+.warden-binding-copy p { margin: 0; font-size: 1.02rem; }
+
+.warden-chronicle, .warden-arts {
+  margin: clamp(55px, 9vw, 138px) clamp(0px, 4vw, 76px) 0;
+}
+.warden-epochs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 4vw, 63px);
+  margin-top: 32px;
+  border-top: 1px solid var(--warden-rule);
+}
+.warden-epochs article { position: relative; padding-top: 27px; }
+.warden-epochs article::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--warden-bronze);
+}
+.warden-epochs h3, .warden-witnesses h3 { font-size: clamp(1.45rem, 2.65vw, 2.55rem); }
+.warden-epochs article p, .warden-witnesses article p { max-width: 65ch; }
+.warden-witnesses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(20px, 5vw, 80px);
+  margin-top: clamp(31px, 5vw, 80px);
+  padding: clamp(25px, 5vw, 76px);
+  border-block: 1px solid var(--warden-rule);
+  background: linear-gradient(110deg, #171a20, #101217 66%);
+}
+.warden-witnesses p:last-child { margin-bottom: 0; }
+.warden-arts > header { margin-bottom: clamp(25px, 4vw, 54px); }
+.warden-ultimate {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(22px, 4vw, 55px);
+  border: 1px solid #887a6380;
+  background: radial-gradient(ellipse at 23% 50%, #30271f, transparent 58%), #111317;
+}
+.warden-ultimate-mark {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 270px);
+  aspect-ratio: 1;
+  border: 1px solid #b29d7c88;
+  border-radius: 50%;
+  background: radial-gradient(circle, #080a0e 0 28%, #ba9d6d 28.5%, #87664666 29%, transparent 55%);
+}
+.warden-ultimate-mark::before, .warden-ultimate-mark::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid #b29d7c70;
+  transform: rotate(45deg);
+}
+.warden-ultimate-mark::after { inset: 21%; transform: rotate(22.5deg); }
+.warden-dossier .warden-ultimate .major-art {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+.warden-ultimate .major-art h3 {
+  margin-block: 8px 18px;
+  font: 500 clamp(1.8rem, 4.5vw, 4.35rem)/1.05 "Warden Inscription", Georgia, serif;
+  letter-spacing: -.045em;
+}
+.warden-techniques, .warden-unbinding > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(20px, 4vw, 65px);
+}
+.warden-dossier .warden-techniques .major-art {
+  margin-top: 14px;
+  padding-inline: 0;
+  border: 0;
+  border-top: 1px solid var(--warden-rule);
+  background: transparent;
+}
+.warden-unbinding {
+  margin-top: clamp(24px, 5vw, 64px);
+  padding: clamp(22px, 4vw, 55px);
+  border-top: 1px solid #ab725b7d;
+  background: linear-gradient(125deg, #251c1b, #151116);
+}
+.warden-unbinding > h3 { font: 500 clamp(1.7rem, 3vw, 3rem)/1.1 "Warden Inscription", Georgia, serif; }
+.warden-dossier .warden-unbinding .major-art {
+  margin-top: 22px;
+  padding: 0 0 0 15px;
+  border-bottom: 0;
+  background: transparent;
+}
+.warden-last-record {
+  max-width: 72ch;
+  margin: clamp(43px, 8vw, 112px) auto 0;
+  padding: 26px clamp(16px, 2vw, 28px) 8px;
+  border-top: 1px solid var(--warden-rule);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .warden-gate-copy { grid-column-end: 9; }
+  .warden-epochs { grid-template-columns: 1fr; gap: 0; }
+  .warden-epochs article + article { border-top: 1px solid var(--warden-rule); margin-top: 14px; }
+  .warden-binding-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .warden-binding-copy > h3 { grid-column: 1 / -1; }
+}
+
+@media (max-width: 630px) {
+  body.route-npcs-sirus main.warden-dossier { width: calc(100% - 28px); }
+  .warden-gate { grid-template-columns: minmax(0, 1fr); align-items: end; }
+  .warden-gate .major-portrait {
+    grid-area: 1 / 1;
+    width: 100%;
+    mask-image: linear-gradient(#000 0 50%, transparent 99%);
+  }
+  .warden-gate-copy { grid-area: 1 / 1; padding: 64% 18px 28px; }
+  .warden-dossier .warden-gate h1 { font-size: clamp(4.5rem, 17vw, 7rem); margin-block: 10px 20px; }
+  .warden-record-bar .major-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .warden-record-bar .major-facts > div:nth-child(2n) { border-inline-end: 0; }
+  .warden-diagram-caption { margin-inline: 3%; }
+  .warden-binding-copy, .warden-witnesses, .warden-ultimate,
+  .warden-techniques, .warden-unbinding > div { grid-template-columns: minmax(0, 1fr); }
+  .warden-witnesses { row-gap: 27px; }
+  .warden-ultimate-mark { width: 112px; }
+}

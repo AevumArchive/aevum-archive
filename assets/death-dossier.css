@@ -213,10 +213,9 @@ body.npc-dossier-death .death-dossier .death-stage {
 /* The directory uses a simplified dial and a slightly quicker swing. */
 body.route-npcs .npc-directory #sovereigns .npc-compact-grid .npc-feature-death {
   display: grid;
-  grid-column: 1 / -1;
-  grid-template: "copy watch" 1fr / minmax(0, 1.4fr) minmax(110px, .6fr);
+  grid-template: "copy watch" 1fr / minmax(0, 1fr) clamp(70px, 13vw, 150px);
   align-items: center;
-  gap: 12px clamp(18px, 4vw, 55px);
+  gap: 12px clamp(14px, 2vw, 27px);
   min-height: 230px;
   padding: clamp(20px, 3vw, 40px);
   border: 1px solid #5d5d5d;
