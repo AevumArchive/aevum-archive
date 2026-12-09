@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- Rewrote Sirus’s dossier in the voice of an old chronicle and distinguished his recorded arts from the broader knowledge attributed to him.
+
 - Reworked Saint Eirene’s dossier, expanded the Order of Mercy’s public record, and removed her Power Level from the Archive.
 
 - Integrated Sirus into the Major Presences grid and gave his dossier a dedicated Living Seal exhibit and Warden chronicle.
