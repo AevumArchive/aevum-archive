@@ -1,5 +1,9 @@
 # Archive changelog
 
+## 2026-12-09
+
+- Added the dossiers and portraits of Sirus The Bound, Saint Eirene and Nemea, and catalogued the Halo of Mercy and the Merchant’s Ledger.
+
 ## 2026-11-29
 
 - Opened five House Zenith NPC dossiers and identified the council members in Astera’s panorama.

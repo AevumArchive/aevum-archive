@@ -30,15 +30,19 @@ class NpcDirectoryTest(unittest.TestCase):
         self.parsed = DirectoryParser()
         self.parsed.feed(self.page)
 
-    def test_all_entries_remain_public_without_script_and_have_no_portrait_elements(self):
-        self.assertEqual(len(self.parsed.cards), 59)
+    def test_all_entries_remain_public_without_script_and_use_only_approved_portraits(self):
+        self.assertEqual(len(self.parsed.cards), 62)
         for tag, attrs in self.parsed.cards:
             self.assertNotIn('hidden', attrs)
             self.assertNotIn('style', attrs)
             if tag == 'a':
                 self.assertTrue((ROOT / attrs['href'].removeprefix('/aevum-archive/')).is_file())
-        self.assertEqual(self.parsed.images, ['/aevum-archive/assets/archive-mark.svg'])
-        self.assertNotIn('assets/images/', self.page)
+        self.assertEqual(self.parsed.images, [
+            '/aevum-archive/assets/archive-mark.svg',
+            '/aevum-archive/assets/images/sirus.webp',
+            '/aevum-archive/assets/images/eirene.webp',
+            '/aevum-archive/assets/images/nemea.webp',
+        ])
         self.assertNotIn('Enski', self.page)
         self.assertNotIn('Tenrei', self.page)
 
@@ -61,15 +65,15 @@ class NpcDirectoryTest(unittest.TestCase):
             self.assertIn(shelf, self.parsed.ids)
             self.assertIn(f'href="#{shelf}"', self.page)
         self.assertEqual(len(self.parsed.ids), len(set(self.parsed.ids)))
-        self.assertIn('<strong>Known Figures</strong><small>12 records</small>', self.page)
+        self.assertIn('<strong>Known Figures</strong><small>14 records</small>', self.page)
         self.assertIn('<strong>All NPCs</strong><small>9 shelves</small>', self.page)
-        self.assertRegex(self.page, r'<strong>56</strong>\s*<span>NPCs discovered</span>')
+        self.assertRegex(self.page, r'<strong>59</strong>\s*<span>NPCs discovered</span>')
         major_shelf = self.page.split('id="sovereigns"', 1)[1].split('</section>', 1)[0]
         kaede = 'href="/aevum-archive/npcs/kaede.html"'
         self.assertNotIn(kaede, major_shelf)
-        self.assertIn('<strong>Major Presences</strong><small>3 records</small>', self.page)
+        self.assertIn('<strong>Major Presences</strong><small>4 records</small>', self.page)
         self.assertIn('<h2 id="sovereigns-title">Major Presences</h2>', major_shelf)
-        self.assertIn('<span class="npc-count">3 records</span>', major_shelf)
+        self.assertIn('<span class="npc-count">4 records</span>', major_shelf)
         death = 'href="/aevum-archive/npcs/death.html"'
         self.assertIn(death, major_shelf)
         self.assertEqual(self.page.count(death), 1)
@@ -115,6 +119,28 @@ class NpcDirectoryTest(unittest.TestCase):
                 dossier = (ROOT / f'npcs/{slug}.html').read_text(encoding='utf-8')
                 self.assertIn('characters/astera-zenith.html#zenith-council', dossier)
                 self.assertIn('lore/noble-houses/house-zenith.html', dossier)
+
+    def test_new_portrait_dossiers_match_their_shelves_and_catalogue_entries(self):
+        catalogue = (ROOT / 'world-items/index.html').read_text(encoding='utf-8')
+        expected = [
+            ('sirus', 'sovereigns', '1086', '1448', 'Unmeasured', None),
+            ('eirene', 'known-figures', '1024', '1536', '1,650', 'halo-of-mercy'),
+            ('nemea', 'known-figures', '1199', '1312', 'Unmeasured', 'merchants-ledger'),
+        ]
+        for slug, shelf, width, height, power, relic in expected:
+            with self.subTest(slug=slug):
+                href = f'/aevum-archive/npcs/{slug}.html'
+                art = f'/aevum-archive/assets/images/{slug}.webp'
+                section = self.page.split(f'id="{shelf}"', 1)[1].split('</section>', 1)[0]
+                dossier = (ROOT / f'npcs/{slug}.html').read_text(encoding='utf-8')
+                self.assertIn(f'href="{href}"', section)
+                self.assertIn(f'src="{art}"', section)
+                self.assertIn(f'src="{art}" width="{width}" height="{height}"', dossier)
+                self.assertIn(f'<dt>Power Level</dt><dd>{power}</dd>', dossier)
+                if relic:
+                    self.assertIn(f'id="{relic}"', catalogue)
+                    self.assertIn(f'href="{href}#{relic}"', catalogue)
+                    self.assertIn(f'href="/aevum-archive/world-items/#{relic}"', dossier)
 
     def test_death_has_a_symbolic_dossier_and_historical_links(self):
         dossier = (ROOT / 'npcs/death.html').read_text(encoding='utf-8')

@@ -1,0 +1,371 @@
+[data-presence="sirus"] {
+  --presence-ink: #e3e1dd;
+  --presence-muted: #b3b5bd;
+  --presence-accent: #c1ae8e;
+  --presence-line: #56534e;
+  --presence-ground: #0b0d10;
+  --presence-surface: #16191e;
+}
+
+[data-presence="eirene"] {
+  --presence-ink: #f3ead7;
+  --presence-muted: #d3c4a8;
+  --presence-accent: #e2c88b;
+  --presence-line: #715e3d;
+  --presence-ground: #171410;
+  --presence-surface: #272017;
+}
+
+[data-presence="nemea"] {
+  --presence-ink: #f1e4d3;
+  --presence-muted: #cbbac5;
+  --presence-accent: #dfb985;
+  --presence-line: #65465a;
+  --presence-ground: #100d13;
+  --presence-surface: #231823;
+}
+
+body.major-npc-record {
+  background: var(--presence-ground);
+  color: var(--presence-ink);
+}
+
+body.major-npc-record::before,
+body.major-npc-record .major-record::before { content: none; }
+
+body.major-npc-record main.major-record {
+  width: min(1400px, calc(100% - 64px));
+  max-width: none;
+  padding-top: 20px;
+}
+
+.major-record *, .major-record *::before, .major-record *::after { box-sizing: border-box; }
+.major-record a { color: var(--presence-accent); text-underline-offset: .24em; }
+.major-record a:focus-visible { outline: 2px solid var(--presence-accent); outline-offset: 4px; }
+.major-record p, .major-record li { color: var(--presence-muted); font: 400 1.075rem/1.82 Georgia, serif; }
+.major-record h1, .major-record h2, .major-record h3 { margin: 0; color: var(--presence-ink); text-shadow: none; }
+
+.major-record h2 {
+  font: 400 clamp(2rem, 3.6vw, 3.5rem)/1.08 Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.major-record h3 { font: 400 1.36rem/1.24 Georgia, serif; }
+.major-record .major-label, .presence-card-copy .major-label {
+  color: var(--presence-accent);
+  font: 500 .68rem/1.6 Verdana, sans-serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.major-breadcrumb { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 20px; font: 500 .74rem/1.5 Verdana, sans-serif; }
+.major-breadcrumb span { color: var(--presence-muted); }
+
+.major-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: start;
+  border: 1px solid var(--presence-line);
+  background: var(--presence-surface);
+}
+
+.major-intro { align-self: center; padding: clamp(24px, 4vw, 65px); }
+.major-record .major-intro h1 {
+  max-width: none;
+  margin: 15px 0 22px;
+  font: 400 clamp(3rem, 6vw, 6.7rem)/.98 Georgia, serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.major-intro h1 em {
+  display: block;
+  margin-top: .22em;
+  color: var(--presence-accent);
+  font-size: .53em;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+
+.major-record .major-lede { max-width: 48ch; font-size: clamp(1.05rem, 1.45vw, 1.3rem); }
+.major-portrait { margin: 0; min-width: 0; }
+.major-portrait img { display: block; width: 100%; height: auto; }
+.major-record blockquote {
+  margin: 22px 0 26px;
+  padding: 8px 0 8px 19px;
+  border-inline-start: 1px solid var(--presence-accent);
+  color: var(--presence-ink);
+  font: italic 1.16rem/1.55 Georgia, serif;
+}
+
+.major-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin: 24px 0 0;
+  padding: 17px 0 0;
+  border-top: 1px solid var(--presence-line);
+}
+
+.major-facts dt { color: var(--presence-accent); font: 500 .7rem/1.45 Verdana, sans-serif; }
+.major-facts dd { margin: 4px 0 0; color: var(--presence-ink); font: 400 1rem/1.45 Georgia, serif; }
+.major-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--presence-line);
+  font: 500 .74rem/1.65 Verdana, sans-serif;
+}
+.major-chapters a { padding-block: 4px; }
+.major-record [id] { scroll-margin-top: 30px; }
+
+.major-chapter {
+  display: grid;
+  grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: clamp(24px, 6vw, 100px);
+  margin-top: clamp(46px, 6vw, 88px);
+  padding: 28px 0 0;
+  border-top: 1px solid var(--presence-line);
+}
+.major-prose > p, .major-art p { max-width: 67ch; margin: 0 0 14px; }
+.major-prose > :last-child, .major-art p:last-child { margin-bottom: 0; }
+
+.major-feature, .major-arsenal { margin-top: clamp(48px, 7vw, 100px); }
+.major-feature {
+  padding: clamp(24px, 5vw, 64px);
+  border: 1px solid var(--presence-line);
+  background: var(--presence-surface);
+}
+.major-feature h2 { margin: 8px 0 20px; }
+.major-feature header > p:last-child, .major-arsenal header > p { max-width: 68ch; margin-bottom: 0; }
+.major-link { display: inline-block; margin-top: 14px; font: 500 .82rem/1.55 Verdana, sans-serif; }
+
+.major-arsenal > header { padding: 26px 0; border-top: 1px solid var(--presence-line); }
+.major-art-group {
+  display: grid;
+  grid-template-columns: minmax(150px, .36fr) minmax(0, 1fr);
+  gap: 12px clamp(22px, 5vw, 75px);
+  padding-block: 18px;
+  border-top: 1px solid var(--presence-line);
+}
+
+.major-art { padding: 18px 0; border-bottom: 1px solid var(--presence-line); }
+.major-art:last-child { border-bottom: 0; }
+.major-art h3 { margin: 5px 0 8px; }
+.major-art:is(.art-signature, .art-ultimate, .art-forbidden) {
+  padding-inline: clamp(14px, 3vw, 25px);
+  border-inline-start: 2px solid var(--presence-accent);
+  background: var(--presence-surface);
+}
+.major-art.art-ultimate { border-inline-start-width: 4px; }
+.major-art.art-forbidden { border-inline-start-color: #946766; background: #251b1b; }
+.major-art.art-forbidden .major-label { color: #e0b0ad; }
+.major-record > .footer { margin-top: 70px; }
+
+/* Sirus: stone-jointed rules and a diagram of the two presences. */
+[data-presence="sirus"] .major-hero {
+  border-top: 3px double var(--presence-line);
+  background: linear-gradient(140deg, #1d2027, #101217 55%);
+}
+[data-presence="sirus"] .major-portrait { border-inline-start: 1px solid var(--presence-line); }
+[data-presence="sirus"] .major-intro h1 { font-variant: small-caps; }
+.warden-chain {
+  display: flex;
+  width: max-content;
+  padding: 2px 0;
+  color: var(--presence-accent);
+  opacity: .7;
+}
+.warden-chain i {
+  width: 22px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+.warden-chain i + i { margin-inline-start: -4px; transform: scaleY(.55); }
+.warden-binding {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 74px);
+  align-items: center;
+  border-block: 3px double var(--presence-line);
+}
+.warden-diagram { margin: 0; }
+.warden-vessel {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  padding: clamp(15px, 2vw, 26px);
+  min-height: 186px;
+  border: 3px double var(--presence-accent);
+  border-radius: 48% / 22%;
+  background: #101216;
+}
+.warden-vessel > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #736d63;
+  border-radius: 50%;
+  color: var(--presence-ink);
+  background: radial-gradient(circle at center, #30333b, transparent 72%);
+  font: 400 clamp(.73rem, 1.17vw, 1rem)/1.35 Georgia, serif;
+  text-align: center;
+}
+.warden-vessel > span + span { background: radial-gradient(circle at center, #514631, transparent 72%); }
+.warden-diagram figcaption { margin-top: 14px; color: var(--presence-muted); font: italic .94rem/1.55 Georgia, serif; text-align: center; }
+
+/* Eirene: an illuminated chronicle, with arched spaces for care and the relic. */
+[data-presence="eirene"] .major-hero { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); background: linear-gradient(115deg, #241913, #2c251a); }
+[data-presence="eirene"] .major-portrait { border-inline-end: 1px solid var(--presence-line); }
+[data-presence="eirene"] .major-intro h1 { color: #f4e1b5; font-size: clamp(3rem, 5.3vw, 6rem); }
+.mercy-history {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px clamp(20px, 3vw, 45px);
+  margin-top: clamp(44px, 6vw, 82px);
+}
+.mercy-history .major-chapter { display: block; margin-top: 0; }
+.mercy-history h2 { margin-bottom: 18px; font-size: clamp(1.65rem, 2.7vw, 2.6rem); }
+.mercy-order {
+  background: radial-gradient(ellipse at 50% 0, #56432255, transparent 65%), var(--presence-surface);
+}
+.mercy-order > header { max-width: 680px; margin-inline: auto; text-align: center; }
+.mercy-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 35px 0 24px;
+}
+.mercy-services > div {
+  padding: 25px 20px 20px;
+  border: 1px solid var(--presence-line);
+  border-radius: 80px 80px 0 0 / 22px 22px 0 0;
+  background: #1c1711;
+}
+.mercy-services dt { color: var(--presence-accent); font: 400 1.35rem/1.25 Georgia, serif; }
+.mercy-services dd { margin: 8px 0 0; color: var(--presence-muted); font: 400 1rem/1.65 Georgia, serif; }
+.mercy-order > p { max-width: 70ch; margin: 0 auto; text-align: center; }
+.mercy-halo {
+  display: grid;
+  grid-template-columns: minmax(0, .45fr) minmax(0, 1fr);
+  gap: clamp(25px, 6vw, 75px);
+  align-items: center;
+  border-color: #a68b56;
+  background: radial-gradient(ellipse at 10% 50%, #775b333d, transparent 55%), #241d15;
+}
+.halo-insignia {
+  width: min(70%, 180px);
+  aspect-ratio: 1;
+  justify-self: center;
+  border: 4px double #e1ba72;
+  outline: 1px solid #b0925c;
+  outline-offset: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d9b47740, transparent 68%);
+}
+
+/* Nemea: the register sits beside the artwork, with the ledger set on parchment. */
+[data-presence="nemea"] .major-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .75fr);
+  background: linear-gradient(145deg, #241927, #181018 70%);
+}
+[data-presence="nemea"] .major-intro {
+  grid-column: 1 / -1;
+  padding-block: clamp(25px, 4vw, 55px);
+  text-align: center;
+}
+[data-presence="nemea"] .major-intro h1 { margin-block: 7px 15px; }
+[data-presence="nemea"] .major-intro h1 em { font-size: .4em; }
+[data-presence="nemea"] .major-lede { max-width: 64ch; margin: 0 auto; }
+[data-presence="nemea"] .major-portrait { border-top: 1px solid var(--presence-line); }
+.merchant-register {
+  align-self: stretch;
+  align-content: center;
+  padding: clamp(24px, 4vw, 52px);
+  border-block-start: 1px solid var(--presence-line);
+  border-inline-start: 1px solid var(--presence-line);
+}
+.merchant-register .major-facts > div:last-child { grid-column: 1 / -1; }
+.merchant-market > header { max-width: 67ch; }
+.merchant-goods { margin: 24px 0 0; border-top: 1px solid var(--presence-line); }
+.merchant-goods > div {
+  display: grid;
+  grid-template-columns: minmax(135px, .45fr) minmax(0, 1fr);
+  gap: 6px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--presence-line);
+}
+.merchant-goods dt { color: var(--presence-accent); font: 400 1.18rem/1.4 Georgia, serif; }
+.merchant-goods dd { margin: 0; color: var(--presence-muted); font: 400 1rem/1.65 Georgia, serif; }
+.merchant-ledger {
+  --presence-ink: #2f1e20;
+  --presence-muted: #4a3435;
+  --presence-accent: #704127;
+  --presence-line: #a98864;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 5vw, 65px);
+  border: 5px double #725037;
+  background: repeating-linear-gradient(0deg, #85634b13 0 1px, transparent 1px 27px), #e3ccab;
+}
+.merchant-ledger ul { margin-block: 16px; padding-inline-start: 23px; }
+
+/* Portrait entries reuse the directory’s search and shelf behavior. */
+.presence-card-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.presence-card-row > a:only-child { grid-column: 1 / -1; }
+body.route-npcs .npc-directory .presence-card {
+  display: grid;
+  grid-template-columns: minmax(0, .46fr) minmax(0, 1fr);
+  position: relative;
+  min-height: 221px;
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+  border: 1px solid var(--presence-line);
+  border-radius: 5px;
+  color: var(--presence-ink);
+  background: var(--presence-surface);
+  text-decoration: none;
+}
+body.route-npcs .npc-directory .presence-card::before,
+body.route-npcs .npc-directory .presence-card::after { content: none; }
+body.route-npcs .npc-directory .presence-card:is(:hover, :focus-visible) { border-color: var(--presence-accent); }
+body.route-npcs .npc-directory .presence-card[data-presence="sirus"] { grid-template-columns: minmax(0, min(32%, 290px)) minmax(0, 1fr); }
+.presence-card > .presence-thumb { position: relative; align-self: stretch; min-height: 175px; }
+.presence-thumb img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
+.presence-card-copy { align-self: center; min-width: 0; padding: clamp(15px, 2.5vw, 28px); }
+.presence-card .presence-card-copy h3 { margin: 5px 0 8px; color: var(--presence-ink); font: 400 clamp(1.4rem, 2.5vw, 2rem)/1.15 Georgia, serif; }
+.presence-card .presence-card-copy p { margin: 0; color: var(--presence-muted); font: 400 .97rem/1.55 Georgia, serif; }
+.presence-card .presence-card-copy .meta-row { margin-top: 14px; }
+.presence-card[data-presence="sirus"] .presence-thumb img { object-position: 57% 23%; }
+
+@media (max-width: 900px) {
+  body.major-npc-record main.major-record { width: calc(100% - 40px); }
+  .major-chapter { gap: 25px; }
+  .mercy-history { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  body.major-npc-record main.major-record { width: calc(100% - 30px); }
+  .major-npc-record[data-presence] .major-hero,
+  .major-chapter, .major-art-group, .warden-binding, .mercy-halo, .merchant-ledger, .mercy-services,
+  .presence-card-row { grid-template-columns: minmax(0, 1fr); }
+  [data-presence="eirene"] .major-intro { grid-row: 1; }
+  .major-chapter { gap: 14px; }
+  .major-portrait, .merchant-register { border-inline: 0; }
+  .halo-insignia { width: 85px; margin: 10px 0 15px; justify-self: start; }
+  .merchant-goods > div { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .major-record *, .major-record *::before, .major-record *::after,
+  .presence-card { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

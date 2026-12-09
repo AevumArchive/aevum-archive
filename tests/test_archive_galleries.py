@@ -44,13 +44,14 @@ class ArchiveGalleriesTest(unittest.TestCase):
         page = (ROOT / "npcs/index.html").read_text(encoding="utf-8")
         parser = GalleryParser()
         parser.feed(page)
-        self.assertEqual(parser.cards, 59)  # 56 known entries, 3 unopened presences.
+        self.assertEqual(parser.cards, 62)  # 59 known entries, 3 unopened presences.
         visible_text = re.sub(r'<[^>]+>', '', page)
         for name in ("Thalanil", "Rhys", "Varkhiel Dreadmar", "Raoul", "Arnold", "Mira", "Lilith", "Veyr", "Kaede", "The Pale Horseman",
                      "Izumi", "Bomir", "UWU", "Jiro", "Ichiro", "Keanu", "Timeo", "Arisu", "Nox", "Nyx", "Rapax",
                      "Poison", "Yori", "Kimiko", "Peter", "Hans", "Fritz", "J.A.R.V.I.S.", "John", "Deadshot",
                      "Uwubama", "Library Entity", "Haze", "ACE", "Gandred", "Colonel Garrison", "Seraph", "Kenka Kurogane", "Zenith Kurogane",
-                     "Asakura Kurogane", "Kiyoko Kurogane", "Kenji", "Daiki", "Q.U.I.L.", "S.E.M.P.A.I.", "Chax", "Malrik", "Bobby", "???"):
+                     "Asakura Kurogane", "Kiyoko Kurogane", "Kenji", "Daiki", "Q.U.I.L.", "S.E.M.P.A.I.", "Chax", "Malrik", "Bobby", "???",
+                     "Sirus The Bound", "Saint Eirene", "Nemea"):
             with self.subTest(name=name):
                 self.assertIn(name, visible_text)
         # Only the progressively enhanced search UI starts hidden, never a record.
