@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- Reworked Saint Eirene’s dossier, expanded the Order of Mercy’s public record, and removed her Power Level from the Archive.
+
 - Integrated Sirus into the Major Presences grid and gave his dossier a dedicated Living Seal exhibit and Warden chronicle.
 
 - Replaced the directory portraits of Sirus, Saint Eirene and Nemea with emblems.

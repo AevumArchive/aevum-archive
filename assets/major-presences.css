@@ -165,56 +165,6 @@ body.major-npc-record main.major-record {
 .major-art.art-forbidden .major-label { color: #e0b0ad; }
 .major-record > .footer { margin-top: 70px; }
 
-/* Eirene: an illuminated chronicle, with arched spaces for care and the relic. */
-[data-presence="eirene"] .major-hero { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); background: linear-gradient(115deg, #241913, #2c251a); }
-[data-presence="eirene"] .major-portrait { border-inline-end: 1px solid var(--presence-line); }
-[data-presence="eirene"] .major-intro h1 { color: #f4e1b5; font-size: clamp(3rem, 5.3vw, 6rem); }
-.mercy-history {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px clamp(20px, 3vw, 45px);
-  margin-top: clamp(44px, 6vw, 82px);
-}
-.mercy-history .major-chapter { display: block; margin-top: 0; }
-.mercy-history h2 { margin-bottom: 18px; font-size: clamp(1.65rem, 2.7vw, 2.6rem); }
-.mercy-order {
-  background: radial-gradient(ellipse at 50% 0, #56432255, transparent 65%), var(--presence-surface);
-}
-.mercy-order > header { max-width: 680px; margin-inline: auto; text-align: center; }
-.mercy-services {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: 35px 0 24px;
-}
-.mercy-services > div {
-  padding: 25px 20px 20px;
-  border: 1px solid var(--presence-line);
-  border-radius: 80px 80px 0 0 / 22px 22px 0 0;
-  background: #1c1711;
-}
-.mercy-services dt { color: var(--presence-accent); font: 400 1.35rem/1.25 Georgia, serif; }
-.mercy-services dd { margin: 8px 0 0; color: var(--presence-muted); font: 400 1rem/1.65 Georgia, serif; }
-.mercy-order > p { max-width: 70ch; margin: 0 auto; text-align: center; }
-.mercy-halo {
-  display: grid;
-  grid-template-columns: minmax(0, .45fr) minmax(0, 1fr);
-  gap: clamp(25px, 6vw, 75px);
-  align-items: center;
-  border-color: #a68b56;
-  background: radial-gradient(ellipse at 10% 50%, #775b333d, transparent 55%), #241d15;
-}
-.halo-insignia {
-  width: min(70%, 180px);
-  aspect-ratio: 1;
-  justify-self: center;
-  border: 4px double #e1ba72;
-  outline: 1px solid #b0925c;
-  outline-offset: 12px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #d9b47740, transparent 68%);
-}
-
 /* Nemea: the register sits beside the artwork, with the ledger set on parchment. */
 [data-presence="nemea"] .major-hero {
   grid-template-columns: minmax(0, 1fr) minmax(0, .75fr);
@@ -355,18 +305,15 @@ body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]
 @media (max-width: 900px) {
   body.major-npc-record main.major-record { width: calc(100% - 40px); }
   .major-chapter { gap: 25px; }
-  .mercy-history { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 700px) {
   body.major-npc-record main.major-record { width: calc(100% - 30px); }
   .major-npc-record[data-presence] .major-hero,
-  .major-chapter, .major-art-group, .mercy-halo, .merchant-ledger, .mercy-services,
+  .major-chapter, .major-art-group, .merchant-ledger,
   .presence-card-row { grid-template-columns: minmax(0, 1fr); }
-  [data-presence="eirene"] .major-intro { grid-row: 1; }
   .major-chapter { gap: 14px; }
   .major-portrait, .merchant-register { border-inline: 0; }
-  .halo-insignia { width: 85px; margin: 10px 0 15px; justify-self: start; }
   .merchant-goods > div { grid-template-columns: 1fr; }
 }
 

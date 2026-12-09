@@ -1,0 +1,248 @@
+@font-face {
+  font-family: "Mercy Inscription";
+  src: url("fonts/cinzel/Cinzel-Variable.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+body.route-npcs-eirene {
+  --presence-ink: #e6decf;
+  --presence-muted: #c8bbab;
+  --presence-accent: #d2ba86;
+  --presence-line: #51432f;
+  --presence-ground: #100d0b;
+  --presence-surface: #1a1511;
+}
+
+body.route-npcs-eirene main.eirene-dossier {
+  --mercy-inset: clamp(0px, 4vw, 68px);
+  --mercy-pacing: clamp(42px, 6.8vw, 104px);
+  --mercy-display: "Mercy Inscription", Georgia, serif;
+  width: min(1510px, calc(100% - 56px));
+}
+
+.eirene-dossier h2 {
+  font-family: var(--mercy-display);
+  font-weight: 500;
+  text-wrap: initial;
+}
+
+.eirene-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 70px);
+  padding: clamp(17px, 2.8vw, 44px);
+  border: 1px solid var(--presence-line);
+  border-top: 3px double #95754f;
+  background:
+    radial-gradient(ellipse at 75% 4%, #65463236, transparent 56%),
+    linear-gradient(124deg, #1d1510, #18120f 65%, #211416);
+}
+.eirene-hero .major-portrait {
+  padding: 6px;
+  border: 1px solid #b69a6470;
+  background: #100d0b;
+}
+.eirene-hero .major-portrait img { display: block; width: 100%; height: auto; }
+.eirene-proclamation {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: clamp(13px, 2.5vw, 40px) clamp(0px, 1.8vw, 28px) clamp(13px, 2.5vw, 40px) 0;
+}
+.eirene-proclamation::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -3%;
+  right: 4%;
+  width: min(47%, 285px);
+  aspect-ratio: 1;
+  border: 4px double #b69a643a;
+  border-radius: 50%;
+  mask-image: linear-gradient(145deg, #000 8%, transparent 76%);
+}
+.eirene-dossier .eirene-proclamation h1 {
+  margin: 14px 0 24px;
+  max-width: none;
+  color: #f0dfb8;
+  font: 520 clamp(3rem, 6.3vw, 6.85rem)/1.01 var(--mercy-display);
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+.eirene-proclamation .major-label { letter-spacing: .15em; }
+.eirene-lede { max-width: 62ch; }
+.eirene-lede p { margin: 0 0 13px; font-size: clamp(1.02rem, 1.25vw, 1.19rem); }
+.eirene-proclamation blockquote {
+  margin-block: 27px 23px;
+  color: #e5cfa5;
+  font: italic 400 clamp(1.18rem, 1.85vw, 1.67rem)/1.45 Georgia, serif;
+}
+.eirene-proclamation .major-facts {
+  margin-top: 0;
+  gap: 14px 21px;
+}
+.eirene-dossier .major-chapters {
+  padding-inline: var(--mercy-inset);
+  border-color: #b69a6459;
+}
+.eirene-dossier .major-chapters a:not(:hover) { text-decoration: none; }
+
+.eirene-chronicle {
+  position: relative;
+  margin: var(--mercy-pacing) var(--mercy-inset) 0;
+  padding-left: clamp(19px, 3vw, 48px);
+  border-left: 1px solid var(--presence-line);
+}
+.eirene-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 15px clamp(22px, 5vw, 90px);
+  margin: var(--mercy-pacing) var(--mercy-inset) 0;
+  padding-top: 25px;
+  border-top: 1px solid var(--presence-line);
+}
+.eirene-chronicle .eirene-chapter {
+  position: relative;
+  margin: 0;
+  padding: 0 0 36px;
+  border: 0;
+}
+.eirene-chronicle .eirene-chapter:last-child { padding-bottom: 0; }
+.eirene-chronicle .eirene-chapter::before {
+  content: "";
+  position: absolute;
+  top: .68rem;
+  left: calc(-1 * clamp(19px, 3vw, 48px) - 4px);
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #b69a64;
+}
+
+.eirene-order {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: 24px clamp(30px, 6vw, 105px);
+  margin-top: var(--mercy-pacing);
+  padding: clamp(23px, 5vw, 76px);
+  border-block: 3px double #907851;
+  background:
+    radial-gradient(ellipse at 0% 26%, #6c4a272b, transparent 56%),
+    linear-gradient(115deg, #1c1510, #17120f 72%);
+}
+.eirene-order-overview h2 { color: #e9d4ad; font-size: clamp(2.2rem, 4.65vw, 4.45rem); }
+.eirene-order-overview p { margin: 16px 0 0; }
+.eirene-order-ledger { border-top: 1px solid var(--presence-line); }
+.eirene-order-ledger section {
+  padding: 18px 0 23px;
+  border-bottom: 1px solid var(--presence-line);
+}
+.eirene-order-ledger section:last-child { border-bottom: 0; padding-bottom: 0; }
+.eirene-order-ledger h3 {
+  margin-bottom: 9px;
+  color: #e2c99b;
+  font: 500 clamp(1.18rem, 2vw, 1.8rem)/1.2 var(--mercy-display);
+}
+.eirene-order-ledger p { margin: 0 0 9px; }
+.eirene-order-ledger p:last-child { margin-bottom: 0; }
+
+.eirene-grace {
+  position: relative;
+  margin: var(--mercy-pacing) var(--mercy-inset) 0;
+  padding: clamp(25px, 5vw, 60px);
+  border-left: 2px solid #b69a64;
+  background: linear-gradient(110deg, #54282e52, #2e1b1a50 63%, #191411);
+}
+.eirene-grace h2 { max-width: 17ch; margin-bottom: 20px; color: #f0e2c8; }
+.eirene-grace .major-prose > p { max-width: 76ch; }
+.eirene-arts {
+  margin: var(--mercy-pacing) var(--mercy-inset) 0;
+  padding-top: 25px;
+  border-top: 1px solid var(--presence-line);
+}
+.eirene-arts-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(22px, 4vw, 70px);
+  margin-top: 12px;
+}
+.eirene-arts-ledger .major-art {
+  padding-block: 19px 24px;
+  border: 0;
+  border-top: 1px solid var(--presence-line);
+}
+.eirene-arts-ledger .major-art:first-child { grid-column: 1 / -1; border-top: 0; }
+.eirene-arts-ledger .major-art h3 { margin: 5px 0 10px; font-size: clamp(1.45rem, 2.25vw, 2rem); }
+
+.eirene-relic {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 6vw, 100px);
+  margin-top: var(--mercy-pacing);
+  padding: clamp(25px, 5vw, 76px);
+  border: 1px solid #ad8e57a6;
+  background:
+    radial-gradient(ellipse at 20% 27%, #725b343d, transparent 55%),
+    linear-gradient(135deg, #21190f, #17120e 70%);
+}
+.eirene-relic-heading .major-label { margin-bottom: 9px; }
+.eirene-relic-heading h2 { color: #f0dfb8; }
+.eirene-relic-heading .major-facts { max-width: 420px; }
+.eirene-relic-halo {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(44%, 176px);
+  aspect-ratio: 1;
+  margin: 1% 0 25px 6%;
+  color: #e0c58f;
+}
+.eirene-relic-halo::before, .eirene-relic-halo::after, .eirene-relic-halo i {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.eirene-relic-halo::before {
+  inset: -14%;
+  background: repeating-conic-gradient(from 6deg, transparent 0 13deg, #ddbd77a6 14deg 15deg, transparent 17deg 30deg);
+  mask-image: radial-gradient(circle, transparent 0 52%, #000 53%, transparent 71%);
+}
+.eirene-relic-halo::after {
+  inset: 5%;
+  border: 3px double currentColor;
+  box-shadow: 0 0 25px #bd975631, inset 0 0 22px #bd975620;
+}
+.eirene-relic-halo i { inset: 17%; border: 1px solid #b69a6480; }
+.eirene-relic-effects { margin: 22px 0; border-top: 1px solid var(--presence-line); }
+.eirene-relic-effects > div {
+  display: grid;
+  grid-template-columns: minmax(100px, .7fr) minmax(0, 1.3fr);
+  gap: 8px 18px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--presence-line);
+}
+.eirene-relic-effects dt { color: #e2c99b; font: 400 1rem/1.5 Georgia, serif; }
+.eirene-relic-effects dd { margin: 0; color: var(--presence-muted); font: 400 1rem/1.5 Georgia, serif; }
+
+@media (max-width: 850px) {
+  body.route-npcs-eirene main.eirene-dossier { width: calc(100% - 36px); }
+  .eirene-hero { grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); align-items: start; }
+  .eirene-proclamation { padding: 0; }
+  .eirene-dossier .eirene-proclamation h1 { font-size: clamp(2.7rem, 6vw, 4rem); }
+}
+
+@media (max-width: 650px) {
+  .eirene-hero, .eirene-chapter, .eirene-order, .eirene-relic, .eirene-arts-ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eirene-hero .major-portrait { width: min(100%, 440px); justify-self: center; }
+  .eirene-proclamation { padding: 9px 0 4px; }
+  .eirene-proclamation::before { top: 0; }
+  .eirene-relic-halo { width: 85px; margin-bottom: 18px; }
+  .eirene-order-overview { padding-bottom: 4px; }
+}

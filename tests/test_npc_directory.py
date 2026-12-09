@@ -123,7 +123,7 @@ class NpcDirectoryTest(unittest.TestCase):
         catalogue = (ROOT / 'world-items/index.html').read_text(encoding='utf-8')
         expected = [
             ('sirus', 'sovereigns', '1086', '1448', 'Unmeasured', None),
-            ('eirene', 'known-figures', '1024', '1536', '1,650', 'halo-of-mercy'),
+            ('eirene', 'known-figures', '1024', '1536', None, 'halo-of-mercy'),
             ('nemea', 'known-figures', '1199', '1312', 'Unmeasured', 'merchants-ledger'),
         ]
         for slug, shelf, width, height, power, relic in expected:
@@ -135,7 +135,11 @@ class NpcDirectoryTest(unittest.TestCase):
                 self.assertIn(f'href="{href}"', section)
                 self.assertNotIn(art, section)
                 self.assertIn(f'src="{art}" width="{width}" height="{height}"', dossier)
-                self.assertIn(f'<dt>Power Level</dt><dd>{power}</dd>', dossier)
+                if power is None:
+                    card = section.split(f'href="{href}"', 1)[1].split('</a>', 1)[0]
+                    self.assertNotRegex(card + dossier, r'Power Level|\bPL\b')
+                else:
+                    self.assertIn(f'<dt>Power Level</dt><dd>{power}</dd>', dossier)
                 if relic:
                     self.assertIn(f'id="{relic}"', catalogue)
                     self.assertIn(f'href="{href}#{relic}"', catalogue)
