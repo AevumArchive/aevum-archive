@@ -249,15 +249,6 @@ body.route-npcs .npc-directory .presence-card:is(:hover, :focus-visible) { borde
   color: var(--presence-accent);
 }
 .presence-mark::before, .presence-mark::after { content: ""; position: absolute; }
-.presence-card[data-presence="sirus"] .presence-mark::before,
-.presence-card[data-presence="sirus"] .presence-mark::after {
-  width: 37%;
-  height: 19%;
-  border: 2px solid currentColor;
-  border-radius: 40% / 55%;
-  transform: translate(-22%, 22%) rotate(-40deg);
-}
-.presence-card[data-presence="sirus"] .presence-mark::after { transform: translate(22%, -22%) rotate(-40deg); }
 .presence-card[data-presence="eirene"] .presence-mark::before {
   inset: 20%;
   border: 3px double currentColor;
@@ -274,14 +265,18 @@ body.route-npcs .npc-directory .presence-card:is(:hover, :focus-visible) { borde
 .presence-card[data-presence="nemea"] .presence-mark::after { content: "§"; font: 1rem/1 Georgia, serif; transform: rotate(-10deg); }
 
 body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"] {
-  grid-template-columns: minmax(0, 1fr) clamp(70px, 13vw, 150px);
-  gap: 12px clamp(14px, 2vw, 27px);
+  isolation: isolate;
+  overflow: clip;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  gap: 12px;
   min-height: 230px;
   padding: clamp(20px, 3vw, 40px);
+  border-color: #83704f;
   border-radius: 19px;
+  box-shadow: inset 0 0 32px #08080ca3;
   background:
-    radial-gradient(ellipse at 86% 54%, #715c343f, transparent 53%),
-    linear-gradient(120deg, #201e1c, #14171b);
+    radial-gradient(ellipse at 84% 47%, #80604160, transparent 53%),
+    linear-gradient(125deg, #282c36, #12151b 40%, #191515 76%, #100e11);
 }
 .npc-directory #sovereigns .presence-card .presence-card-copy h3 {
   margin: 0;
@@ -293,10 +288,102 @@ body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]
   color: var(--presence-accent);
   font: 500 .94rem/1.35 "Death Inscription", Georgia, serif;
 }
-.npc-directory #sovereigns .presence-mark { width: min(100%, 112px); }
+.npc-directory #sovereigns [data-presence="sirus"] .presence-card-copy h3 {
+  color: #f5e9d8;
+  font: 520 clamp(2.4rem, 4.25vw, 4.15rem)/.97 "Death Inscription", Georgia, serif;
+  letter-spacing: -.065em;
+}
+.npc-directory #sovereigns [data-presence="sirus"] .presence-card-copy h3 em {
+  color: #e5ba7e;
+  letter-spacing: .12em;
+}
+.npc-directory #sovereigns [data-presence="sirus"] .presence-card-copy {
+  position: relative;
+  z-index: 1;
+}
+body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #c498605e;
+  border-radius: 12px;
+  mask-image: linear-gradient(122deg, #000, transparent 24%, transparent 76%, #000);
+  pointer-events: none;
+}
+.sirus-card-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.sirus-card-seal {
+  position: absolute;
+  inset: -15%;
+  background: url("images/warden-seal-wheel.svg") center / contain no-repeat;
+  opacity: .76;
+}
+.sirus-card-core {
+  position: relative;
+  width: 48%;
+  aspect-ratio: 1;
+  border: 1px solid #99754c;
+  border-radius: 50%;
+  background: radial-gradient(circle, #141014 39%, #21171b 66%, #4f3223 100%);
+  box-shadow: 0 0 18px #e0974354;
+}
+.sirus-card-core::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  border: 1px solid #ffd69a9e;
+  border-radius: 50%;
+  opacity: .32;
+}
+.sirus-card-core::after {
+  content: "";
+  position: absolute;
+  inset: 17% 39%;
+  background: #e6ad7d;
+  clip-path: polygon(76% 0, 37% 40%, 82% 36%, 30% 100%, 52% 56%, 17% 63%);
+}
+.sirus-card-chains {
+  position: absolute;
+  inset: -115% 0;
+  transform: rotate(45deg);
+}
+.sirus-card-chains::before, .sirus-card-chains::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 13%;
+  height: 48%;
+  translate: -50% 0;
+  background: url("images/warden-iron-chain.svg") center bottom / 100% auto repeat-y, #19191d;
+  mask-image: linear-gradient(transparent 8%, #000 38%);
+  border-radius: 8px;
+}
+.sirus-card-chains::after { bottom: 0; rotate: .5turn; }
+
+body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]:is(:hover, :focus-visible) {
+  border-color: #e5bb83;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sirus-card-seal { animation: sirusCardOrbit 84s linear infinite; }
+  .sirus-card-chains { animation: sirusCardTension 7s ease-in-out infinite alternate; }
+  .sirus-card-core::before { animation: sirusCardPressure 6.8s ease-out infinite; }
+}
+@keyframes sirusCardOrbit { to { transform: rotate(1turn); } }
+@keyframes sirusCardTension { to { transform: rotate(48deg) scaleY(1.035); } }
+@keyframes sirusCardPressure {
+  0%, 19% { opacity: 0; transform: scale(.74); }
+  36% { opacity: .75; }
+  75%, 100% { opacity: 0; transform: scale(1.53); }
+}
 
 @media (max-width: 490px) {
-  body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"] { grid-template-columns: minmax(0, 1fr) 60px; }
+  body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"] { grid-template-columns: minmax(0, 1fr); }
+  .sirus-card-art { position: absolute; width: 124px; top: 10px; right: -14px; opacity: .38; }
 }
 @media (max-width: 370px) {
   body.route-npcs .npc-directory .presence-card { grid-template-columns: minmax(0, 1fr) 44px; }

@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- Reworked Sirus’s Major Presences card around the Warden seal, iron chains and a recurring pulse from the binding.
+
 - Added iron chains and a slowly turning ward to the backdrop of Sirus’s dossier.
 
 ## 2026-12-09
