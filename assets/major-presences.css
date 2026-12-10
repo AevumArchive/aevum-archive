@@ -340,13 +340,6 @@ body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]
   border-radius: 50%;
   opacity: .32;
 }
-.sirus-card-core::after {
-  content: "";
-  position: absolute;
-  inset: 17% 39%;
-  background: #e6ad7d;
-  clip-path: polygon(76% 0, 37% 40%, 82% 36%, 30% 100%, 52% 56%, 17% 63%);
-}
 .sirus-card-chains {
   position: absolute;
   inset: 0;
