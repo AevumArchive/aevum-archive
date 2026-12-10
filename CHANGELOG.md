@@ -2,6 +2,10 @@
 
 ## 2026-12-10
 
+- Replaced Nemea’s dossier portrait with the new market artwork.
+
+- Recast Sirus’s dossier in the voice of an old chronicle and introduced blackletter headings with serif text.
+
 - Removed the lightning symbol from the center of Sirus’s directory seal.
 
 - Refined the chains on Sirus’s directory card so they fasten to the seal’s rim and leave the glowing crack visible.

@@ -134,7 +134,7 @@ class NpcDirectoryTest(unittest.TestCase):
                 dossier = (ROOT / f'npcs/{slug}.html').read_text(encoding='utf-8')
                 self.assertIn(f'href="{href}"', section)
                 self.assertNotIn(art, section)
-                self.assertIn(f'src="{art}" width="{width}" height="{height}"', dossier)
+                self.assertRegex(dossier, rf'src="{re.escape(art)}(?:\?v=[^"]+)?" width="{width}" height="{height}"')
                 if power is None:
                     card = section.split(f'href="{href}"', 1)[1].split('</a>', 1)[0]
                     self.assertNotRegex(card + dossier, r'Power Level|\bPL\b')

@@ -1,4 +1,13 @@
+@font-face {
+  font-family: "Pirata One";
+  src: url("fonts/pirata-one/PirataOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
 [data-presence="sirus"] {
+  --warden-display: "Pirata One", Georgia, serif;
+  --warden-prose: "Palatino Linotype", Palatino, Georgia, serif;
   --presence-ink: #e3e1dd;
   --presence-muted: #b3b5bd;
   --presence-accent: #c1ae8e;
@@ -290,8 +299,8 @@ body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]
 }
 .npc-directory #sovereigns [data-presence="sirus"] .presence-card-copy h3 {
   color: #f5e9d8;
-  font: 520 clamp(2.4rem, 4.25vw, 4.15rem)/.97 "Death Inscription", Georgia, serif;
-  letter-spacing: -.065em;
+  font: 400 clamp(2.4rem, 4.25vw, 4.15rem)/.97 var(--warden-display);
+  letter-spacing: .01em;
 }
 .npc-directory #sovereigns [data-presence="sirus"] .presence-card-copy h3 em {
   color: #e5ba7e;
@@ -300,6 +309,9 @@ body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]
 .npc-directory #sovereigns [data-presence="sirus"] .presence-card-copy {
   position: relative;
   z-index: 1;
+}
+.npc-directory #sovereigns [data-presence="sirus"] .presence-card-copy p {
+  font-family: var(--warden-prose);
 }
 body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]::before {
   content: "";
