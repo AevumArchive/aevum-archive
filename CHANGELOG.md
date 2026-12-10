@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- Refined the chains on Sirus’s directory card so they fasten to the seal’s rim and leave the glowing crack visible.
+
 - Reworked Sirus’s Major Presences card around the Warden seal, iron chains and a recurring pulse from the binding.
 
 - Added iron chains and a slowly turning ward to the backdrop of Sirus’s dossier.

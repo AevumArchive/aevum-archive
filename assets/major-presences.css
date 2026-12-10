@@ -349,32 +349,39 @@ body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]
 }
 .sirus-card-chains {
   position: absolute;
-  inset: -115% 0;
-  transform: rotate(45deg);
+  inset: 0;
 }
 .sirus-card-chains::before, .sirus-card-chains::after {
   content: "";
   position: absolute;
+  top: 50%;
   left: 50%;
-  width: 13%;
-  height: 48%;
+  width: clamp(7px, 7.5%, 15px);
+  height: 112%;
   translate: -50% 0;
-  background: url("images/warden-iron-chain.svg") center bottom / 100% auto repeat-y, #19191d;
-  mask-image: linear-gradient(transparent 8%, #000 38%);
-  border-radius: 8px;
+  transform-origin: center top;
+  background: url("images/warden-iron-chain.svg") center top / 100% auto repeat-y;
+  filter: sepia(.52) brightness(.9);
+  mask-image: linear-gradient(#000 56%, transparent 98%);
 }
-.sirus-card-chains::after { bottom: 0; rotate: .5turn; }
+.sirus-card-chains::before { rotate: 144deg; }
+.sirus-card-chains::after { rotate: -48deg; }
 
 body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]:is(:hover, :focus-visible) {
   border-color: #e5bb83;
 }
 @media (prefers-reduced-motion: no-preference) {
   .sirus-card-seal { animation: sirusCardOrbit 84s linear infinite; }
-  .sirus-card-chains { animation: sirusCardTension 7s ease-in-out infinite alternate; }
+  .sirus-card-chains::before, .sirus-card-chains::after {
+    animation: sirusCardTension 6.8s ease-in-out infinite;
+  }
   .sirus-card-core::before { animation: sirusCardPressure 6.8s ease-out infinite; }
 }
 @keyframes sirusCardOrbit { to { transform: rotate(1turn); } }
-@keyframes sirusCardTension { to { transform: rotate(48deg) scaleY(1.035); } }
+@keyframes sirusCardTension {
+  0%, 19%, 76%, 100% { transform: rotate(0deg); }
+  36% { transform: rotate(1.5deg); }
+}
 @keyframes sirusCardPressure {
   0%, 19% { opacity: 0; transform: scale(.74); }
   36% { opacity: .75; }
