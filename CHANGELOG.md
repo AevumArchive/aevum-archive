@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- Clarified that no known power can withstand Sirus and that World Items cannot overcome his wards.
+
 - Set the Living Seal heading in UnifrakturMaguntia.
 
 - Replaced Nemea’s dossier portrait with the new market artwork.
