@@ -5,8 +5,16 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  src: url("fonts/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
 [data-presence="sirus"] {
   --warden-display: "Pirata One", Georgia, serif;
+  --warden-title: "UnifrakturMaguntia", var(--warden-display);
   --warden-prose: "Palatino Linotype", Palatino, Georgia, serif;
   --presence-ink: #e3e1dd;
   --presence-muted: #b3b5bd;
@@ -299,7 +307,7 @@ body.route-npcs .npc-directory #sovereigns .presence-card[data-presence="sirus"]
 }
 .npc-directory #sovereigns [data-presence="sirus"] .presence-card-copy h3 {
   color: #f5e9d8;
-  font: 400 clamp(2.4rem, 4.25vw, 4.15rem)/.97 var(--warden-display);
+  font: 400 clamp(2.4rem, 4.25vw, 4.15rem)/.97 var(--warden-title);
   letter-spacing: .01em;
 }
 .npc-directory #sovereigns [data-presence="sirus"] .presence-card-copy h3 em {

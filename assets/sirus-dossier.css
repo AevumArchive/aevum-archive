@@ -148,7 +148,7 @@ body.route-npcs-sirus::after { content: none; }
   max-width: none;
   margin: clamp(14px, 3vw, 40px) 0 25px;
   color: #ede8de;
-  font: 400 clamp(5rem, 12.5vw, 13.5rem)/.88 var(--warden-display);
+  font: 400 clamp(5rem, 12.5vw, 13.5rem)/.88 var(--warden-title);
   letter-spacing: .01em;
   text-shadow: 0 8px 34px #0a0c10a6;
 }
@@ -209,6 +209,7 @@ body.route-npcs-sirus::after { content: none; }
 .warden-section-heading h2 {
   font: 400 clamp(2.4rem, 6vw, 6.25rem)/1.02 var(--warden-display);
 }
+.warden-binding .warden-section-heading h2 { font-family: var(--warden-title); }
 .warden-section-heading > p { max-width: 55ch; margin-inline: auto; }
 .warden-binding {
   position: relative;
