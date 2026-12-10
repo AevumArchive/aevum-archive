@@ -2,7 +2,7 @@
 
 ## 2026-12-10
 
-- Set Sirus’s name and the Living Seal heading in UnifrakturMaguntia.
+- Set the Living Seal heading in UnifrakturMaguntia.
 
 - Replaced Nemea’s dossier portrait with the new market artwork.
 
