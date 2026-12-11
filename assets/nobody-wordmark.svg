@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="144" viewBox="0 0 590 144">
+  <style>
+    .fragment { fill: #94859a; }
+    @media (prefers-reduced-motion: no-preference) {
+      .fragment { animation: settle 21s ease-in-out infinite; }
+      .reflection { animation: register 29s ease-in-out infinite; }
+    }
+    @keyframes settle {
+      0%, 74%, 89%, 100% { transform: translate(0, 0); }
+      80%, 83% { transform: translate(1px, -2px); }
+    }
+    @keyframes register {
+      0%, 72%, 95%, 100% { opacity: 0; }
+      82%, 85% { opacity: .095; }
+    }
+  </style>
+  <defs>
+    <g id="letters">
+      <path d="M12 124h27v-2l-11-2V30l25 35 3-3-31-45H11v2l11 3v98l-10 2zm48-47 23 36V23l-11-4v-2h27v2l-11 4v101h-4L57 82z"/>
+      <path d="M193 51C188 29 175 15 155 15c-26 0-44 22-44 55 0 32 17 56 43 56 26 0 43-24 43-56l-.3-7-8 1 .2 6c0 30-12 52-34 52-21 0-35-22-35-52 0-29 14-51 35-51 16 0 26 12 31 33z"/>
+      <path d="M218 17h36c21 0 34 10 34 26 0 15-12 25-32 26h-19v-4h14c18 0 29-8 29-21 0-14-10-23-26-23h-17v99l17 2v2h-36v-2l11-2V22l-11-3z"/>
+      <path d="M259 70c22 1 36 11 36 27 0 17-15 28-37 28h-13v-4h12c18 0 30-9 30-24 0-14-11-22-29-24z"/>
+      <path d="M311 63c2-29 19-48 43-48 26 0 43 22 43 55 0 27-12 47-31 54l-1-4c15-6 24-25 24-50 0-29-14-51-35-51-19 0-32 17-35 45zm8 10c1 28 14 49 35 49l3-.2.5 4-3.5.2c-26 0-43-23-44-53z"/>
+      <path d="M416 17h32v3l-13 2v97l13 3v2h-32v-2l11-3V22l-11-3zm39 0c32 1 50 21 50 52 0 32-19 53-50 55v-4c26-3 42-21 42-51 0-28-15-46-42-48z"/>
+      <path d="M513 17h31v2l-11 3 23 43-3 6-29-49-11-3zm47 48 22-42-11-4v-2h26v2l-10 4-25 49v47l12 3v2h-32v-2l12-3V77z" transform="translate(-8 0)"/>
+      <path class="fragment" d="m52 67 5 8 3-3-5-8zM186 55l8-2 1 5-8 2zm125 11 8 1v3h-8zm141 55-.1 3-2 .2v-3z"/>
+    </g>
+  </defs>
+  <use class="reflection" href="#letters" fill="#94859a" transform="translate(2 2)" opacity="0"/>
+  <use href="#letters" fill="#d1ced4"/>
+</svg>

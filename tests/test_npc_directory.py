@@ -31,7 +31,7 @@ class NpcDirectoryTest(unittest.TestCase):
         self.parsed.feed(self.page)
 
     def test_all_entries_remain_public_without_script_and_have_no_portrait_elements(self):
-        self.assertEqual(len(self.parsed.cards), 62)
+        self.assertEqual(len(self.parsed.cards), 63)
         for tag, attrs in self.parsed.cards:
             self.assertNotIn('hidden', attrs)
             self.assertNotIn('style', attrs)
@@ -63,7 +63,7 @@ class NpcDirectoryTest(unittest.TestCase):
         self.assertEqual(len(self.parsed.ids), len(set(self.parsed.ids)))
         self.assertIn('<strong>Known Figures</strong><small>14 records</small>', self.page)
         self.assertIn('<strong>All NPCs</strong><small>9 shelves</small>', self.page)
-        self.assertRegex(self.page, r'<strong>59</strong>\s*<span>NPCs discovered</span>')
+        self.assertRegex(self.page, r'<strong>60</strong>\s*<span>NPCs discovered</span>')
         major_shelf = self.page.split('id="sovereigns"', 1)[1].split('</section>', 1)[0]
         kaede = 'href="/aevum-archive/npcs/kaede.html"'
         self.assertNotIn(kaede, major_shelf)
@@ -76,7 +76,7 @@ class NpcDirectoryTest(unittest.TestCase):
         major_grid = major_shelf.split('class="npc-compact-grid"', 1)[1].split('\n    </div>', 1)[0]
         self.assertEqual(re.findall(r'href="/aevum-archive/npcs/([^"]+)\.html"', major_grid),
                          ['lilith', 'veyr', 'death', 'sirus'])
-        self.assertIn('<strong>Restricted</strong><small>6 records</small>', self.page)
+        self.assertIn('<strong>Restricted</strong><small>7 records</small>', self.page)
         restricted = self.page.split('id="contained-records"', 1)[1].split('</section>', 1)[0]
         self.assertIn(kaede, restricted)
         self.assertEqual(self.page.count(kaede), 1)
@@ -85,6 +85,16 @@ class NpcDirectoryTest(unittest.TestCase):
         self.assertEqual(self.page.count(faceless), 1)
         self.assertIn("An entity that possessed the earlier Faaram", restricted)
         self.assertNotIn('broken loyalty', self.page)
+
+    def test_nobody_is_counted_once_in_the_restricted_archive(self):
+        shelf = self.page.split('id="contained-records"', 1)[1].split('</section>', 1)[0]
+        parsed_shelf = DirectoryParser()
+        parsed_shelf.feed(shelf)
+        href = '/aevum-archive/npcs/nobody.html'
+        self.assertEqual(len(parsed_shelf.cards), 7)
+        self.assertIn('<span class="npc-count">7 records</span>', shelf)
+        self.assertIn(href, [attrs.get('href') for _, attrs in parsed_shelf.cards])
+        self.assertEqual(self.page.count(href), 1)
 
     def test_tengoku_has_all_six_profiles_once_in_its_own_shelf(self):
         clan_section = self.page.split('id="tengoku-clan"', 1)[1].split('</section>', 1)[0]

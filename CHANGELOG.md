@@ -1,5 +1,9 @@
 # Archive changelog
 
+## 2026-12-11
+
+- Added Nobody’s dossier, custom Null Script wordmark and record in the Restricted Archive.
+
 ## 2026-12-10
 
 - Clarified that no known power can withstand Sirus and that World Items cannot overcome his wards.
