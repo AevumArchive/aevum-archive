@@ -12,9 +12,38 @@ body.route-npcs-nobody {
 body.route-npcs-nobody::before,
 body.route-npcs-nobody::after { content: none; }
 
+.nobody-atmosphere {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 2% 26%, #2e2635 0, transparent 37%),
+    radial-gradient(ellipse at 100% 70%, #251f2d 0, transparent 36%),
+    #09090c;
+}
+.nobody-atmosphere::before, .nobody-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.nobody-atmosphere::before {
+  background:
+    linear-gradient(117deg, transparent 13%, #67607145 13.1%, transparent 13.35% 20%, #5e516845 20.1%, transparent 20.35%),
+    linear-gradient(117deg, transparent 78%, #6554704a 78.1%, transparent 78.3% 88%, #76678246 88.1%, transparent 88.4%);
+  mask-image: linear-gradient(180deg, #000, #0004 46%, transparent 48% 50%, #0008 53%, #000);
+}
+.nobody-atmosphere::after {
+  inset: -18%;
+  background:
+    radial-gradient(ellipse at 13% 62%, #80708738, transparent 29%),
+    radial-gradient(ellipse at 87% 28%, #44384c59, transparent 32%);
+}
+
 .page.nobody-dossier {
   width: min(1460px, calc(100% - 64px));
   padding-top: 21px;
+  background: linear-gradient(90deg, transparent, #09090cde 9% 91%, transparent);
 }
 .nobody-dossier a { color: #c9bbc9; text-underline-offset: .27em; }
 .nobody-dossier :focus-visible,
@@ -64,30 +93,78 @@ body.route-npcs .npc-directory #contained-records .nobody-card:focus-visible {
   align-items: center;
   margin-top: 23px;
   padding: clamp(34px, 6vw, 105px) clamp(22px, 5vw, 78px);
-  border-block: 1px solid var(--nobody-line);
-  background: var(--nobody-deep);
+  border: 1px solid #4d4056;
+  background:
+    linear-gradient(160deg, #16121b, transparent 55%),
+    var(--nobody-deep);
 }
 .nobody-hero::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: -22% -15%;
-  background: radial-gradient(ellipse at 68% 50%, #44384c66, transparent 56%);
-  opacity: .8;
+  background:
+    radial-gradient(ellipse at 17% 35%, #72647768, transparent 40%),
+    radial-gradient(ellipse at 83% 56%, #4f3d5a92, transparent 47%);
   pointer-events: none;
 }
+.nobody-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: clamp(8px, 1.15vw, 18px);
+  border: 1px solid #a68faf5c;
+  mask-image: linear-gradient(118deg, #000 0 15%, transparent 15% 29%, #0007 29% 56%, transparent 56% 84%, #000 84%);
+  pointer-events: none;
+}
+.nobody-hero-leaves {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.nobody-hero-leaves::before, .nobody-hero-leaves::after {
+  content: "";
+  position: absolute;
+  width: 52%;
+  height: 118%;
+  border: 1px solid #9580a05c;
+  transform: skewY(-14deg);
+  mask-image: linear-gradient(168deg, #000 0 22%, transparent 22% 25%, #000 25% 52%, transparent 74%);
+}
+.nobody-hero-leaves::before {
+  inset: -28% auto auto 15%;
+  background:
+    repeating-linear-gradient(180deg, #beabc114 0 1px, transparent 1px 41px),
+    linear-gradient(100deg, #29233091, #0c0b10dc 62%);
+}
+.nobody-hero-leaves::after {
+  inset: 29% -13% auto auto;
+  background:
+    repeating-linear-gradient(180deg, #a18eac26 0 1px, transparent 1px 31px),
+    linear-gradient(96deg, transparent, #65546e54 51%, #16111c);
+}
 .nobody-intro h1 {
-  width: min(100%, 590px);
+  width: min(100%, 660px);
   margin: clamp(14px, 3vw, 44px) 0 clamp(14px, 2.5vw, 30px);
 }
-.nobody-intro h1 img { display: block; width: 100%; height: auto; }
+.nobody-intro h1 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 24px #030304a6);
+}
 .nobody-dossier blockquote {
   margin: 0;
   color: #ddd4df;
   font: italic 400 clamp(1.24rem, 2.3vw, 2.35rem)/1.32 Georgia, serif;
   text-wrap: balance;
 }
-.nobody-intro blockquote { max-width: 29ch; }
+.nobody-intro blockquote {
+  max-width: 29ch;
+  padding-inline-start: clamp(12px, 1.7vw, 27px);
+  border-inline-start: 1px solid #aa91b1a3;
+}
 .nobody-lede,
 .nobody-prose p,
 .nobody-ability p:not(.nobody-label),
@@ -102,8 +179,10 @@ body.route-npcs .npc-directory #contained-records .nobody-card:focus-visible {
 .nobody-identification {
   position: relative;
   padding: clamp(17px, 2.6vw, 37px);
-  border: 1px solid var(--nobody-line);
-  background: #111016b8;
+  border: 1px solid #69566f;
+  background:
+    linear-gradient(138deg, #221b29f5, #0d0b11f5 67%);
+  box-shadow: 0 26px 52px #0303049e;
 }
 .nobody-identification::before {
   content: "";
@@ -111,6 +190,14 @@ body.route-npcs .npc-directory #contained-records .nobody-card:focus-visible {
   inset: -1px 13% auto 0;
   height: 1px;
   background: linear-gradient(90deg, #ab95b0, #807087 25%, transparent 25% 35%, #80708766 35%, transparent);
+  pointer-events: none;
+}
+.nobody-identification::after {
+  content: "";
+  position: absolute;
+  inset: 11px -13px -13px 11px;
+  border: 1px solid #9a80a164;
+  mask-image: linear-gradient(150deg, transparent 0 60%, #000 75% 88%, transparent 88% 90%, #000 90%);
   pointer-events: none;
 }
 .nobody-dossier dl { margin: 15px 0 0; }
@@ -124,13 +211,22 @@ body.route-npcs .npc-directory #contained-records .nobody-card:focus-visible {
 }
 .nobody-dossier dt { color: var(--nobody-muted); font: 400 .83rem/1.35 Georgia, serif; }
 .nobody-dossier dd { margin: 0; font: 400 .95rem/1.35 Georgia, serif; }
-.nobody-identification dl > div:nth-child(4) dd { color: #c2a9cb; }
+.nobody-identification .nobody-identity-row {
+  background: linear-gradient(90deg, transparent, #44384c9e);
+  border-color: #67546d;
+}
+.nobody-identity-row dd {
+  color: #ddc5e0;
+  text-decoration: underline dotted #ad8db0;
+  text-underline-offset: .27em;
+}
 .nobody-contents {
   display: flex;
   flex-wrap: wrap;
   gap: 10px clamp(17px, 3vw, 46px);
   padding: 17px clamp(0px, 3vw, 46px);
   border-bottom: 1px solid var(--nobody-line);
+  background: linear-gradient(90deg, #221a2aab, #0b0a0e 79%);
   font-size: .88rem;
 }
 .nobody-contents a { text-decoration: none; }
@@ -148,7 +244,22 @@ body.route-npcs .npc-directory #contained-records .nobody-card:focus-visible {
   border-bottom: 1px solid var(--nobody-line);
 }
 .nobody-chapter:first-of-type { margin-top: clamp(17px, 3.7vw, 55px); }
-.nobody-chapter h2 { max-width: 15ch; }
+.nobody-chapter h2 { position: relative; max-width: 15ch; text-wrap: balance; }
+.nobody-chapter h2::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  margin-bottom: 15px;
+  background: linear-gradient(90deg, #807087 0 64%, transparent 64% 79%, #807087 79%);
+}
+.nobody-chapter:is(#recognition, #disposition) {
+  margin-inline: 0;
+  padding-inline: clamp(18px, 5vw, 76px);
+  background: linear-gradient(105deg, #211a2a97, #100e15c7 53%, transparent);
+  border-inline-start: 1px solid #69546d;
+}
+.nobody-chapter:is(#recognition, #disposition) h2 { color: #e2d6e5; }
 .nobody-prose p + p, .nobody-ability p + p { margin-top: .9em; }
 .nobody-prose blockquote {
   max-width: 33ch;
@@ -157,20 +268,31 @@ body.route-npcs .npc-directory #contained-records .nobody-card:focus-visible {
   border-inline-start: 1px solid #807087;
 }
 .nobody-diagram {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(18px, 5vw, 80px);
   margin: clamp(36px, 6vw, 90px) 0;
   padding: clamp(23px, 5vw, 75px);
-  border: 1px solid var(--nobody-line);
-  background: #0c0b10;
+  border: 1px solid #524459;
+  background:
+    radial-gradient(ellipse at 80% 47%, #3b2e46b0, transparent 42%),
+    #0d0b12;
+}
+.nobody-diagram::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid #8e75944f;
+  mask-image: linear-gradient(138deg, #000 0 17%, transparent 17% 73%, #000 73% 88%, transparent 88%);
+  pointer-events: none;
 }
 .nobody-diagram figcaption > p { margin-top: .75em; }
 .nobody-diagram svg { width: 100%; height: auto; }
-.nobody-diagram-ring { stroke: #807087; stroke-width: 1; }
+.nobody-diagram-ring { stroke: #b197ba; stroke-width: 1; }
 .nobody-diagram-leads { stroke: #6a5a70; stroke-width: 1; }
-.nobody-diagram-figure { stroke: #aaa0af; stroke-width: 1.1; opacity: .54; }
+.nobody-diagram-figure { stroke: #c6b8cb; stroke-width: 1.1; opacity: .7; }
 
 .nobody-trait {
   display: grid;
@@ -180,7 +302,9 @@ body.route-npcs .npc-directory #contained-records .nobody-card:focus-visible {
   margin-top: clamp(38px, 7.5vw, 110px);
   padding: clamp(24px, 5vw, 75px);
   border-block: 1px solid #524459;
-  background: linear-gradient(110deg, #17141b, var(--nobody-deep) 85%);
+  background:
+    radial-gradient(ellipse at 79% 49%, #40304696, transparent 36%),
+    linear-gradient(110deg, #19141f, var(--nobody-deep) 92%);
 }
 .nobody-trait h2 {
   margin-block: 12px 24px;
@@ -210,6 +334,7 @@ body.route-npcs .npc-directory #contained-records .nobody-card:focus-visible {
 .nobody-trait-record .nobody-missing {
   width: min(100%, clamp(90px, 12vw, 156px));
   margin: 0 auto clamp(16px, 3vw, 32px);
+  color: #ac90b2;
 }
 .nobody-abilities {
   margin: clamp(36px, 6vw, 90px) clamp(0px, 5vw, 76px) 0;
@@ -229,7 +354,9 @@ body.route-npcs .npc-directory #contained-records .nobody-card:focus-visible {
 .nobody-current {
   max-width: 71ch;
   margin: clamp(42px, 8vw, 114px) auto 0;
-  padding: 0 clamp(0px, 2vw, 18px) clamp(18px, 4vw, 55px);
+  padding: clamp(18px, 4vw, 55px) clamp(0px, 2vw, 18px);
+  border-top: 1px solid var(--nobody-line);
+  background: radial-gradient(ellipse at 50% 12%, #3023378f, transparent 70%);
   text-align: center;
 }
 .nobody-current .nobody-missing { width: 40px; margin: 0 auto 20px; }
@@ -297,15 +424,26 @@ body.route-npcs .npc-directory #contained-records .nobody-card .meta-row {
   .nobody-chapter, .nobody-diagram, .nobody-trait, .nobody-ability { grid-template-columns: minmax(0, 1fr); }
   .nobody-diagram svg { order: -1; max-height: 270px; }
   .nobody-trait-record { margin-inline: 8%; }
+  .nobody-hero-leaves::before { width: 68%; }
+  .nobody-hero-leaves::after { opacity: .55; }
+  .nobody-identification::after { inset-inline-end: -7px; inset-block-end: -7px; }
   body.route-npcs .npc-directory #contained-records .npc-compact-grid > .nobody-card { padding-inline-end: 25px; }
   .nobody-card .nobody-missing { inset-block-start: 46px; opacity: .45; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .nobody-atmosphere::after { animation: nobodyAtmosphereDrift 46s ease-in-out infinite alternate; }
   .nobody-hero::before { animation: nobodyHaze 34s ease-in-out infinite alternate; }
-  .nobody-identification::before, .nobody-diagram-ring { animation: nobodyFaintLine 19s ease-in-out infinite; }
+  .nobody-hero-leaves::after { animation: nobodyLeafDrift 31s ease-in-out infinite alternate; }
+  .nobody-identification::before, .nobody-diagram-ring:first-child { animation: nobodyFaintLine 19s ease-in-out infinite; }
+}
+@keyframes nobodyAtmosphereDrift {
+  to { transform: translate(5%, -4%); opacity: .6; }
 }
 @keyframes nobodyHaze {
-  to { transform: translate(-4%, 3%); opacity: .53; }
+  to { transform: translate(-4%, 3%); opacity: .65; }
+}
+@keyframes nobodyLeafDrift {
+  to { transform: translate(-12px, 10px) skewY(-14deg); }
 }
 @keyframes nobodyFaintLine {
   0%, 63%, 100% { opacity: 1; }

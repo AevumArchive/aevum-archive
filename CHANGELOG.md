@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- Deepened Nobody’s dossier with a layered background, drifting archive leaves and a redesigned identification panel.
+
 - Added Nobody’s dossier, custom Null Script wordmark and record in the Restricted Archive.
 
 ## 2026-12-10
